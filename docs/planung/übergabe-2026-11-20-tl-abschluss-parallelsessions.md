@@ -5,7 +5,7 @@
 **Hinweis zum Datum:** Dieser Entwurf und die Dateinamen der Aufholwelle nennen den 20.11.2026 als Tag der Parallel-Sessions, die Radar-Entwürfe und zwei Commit-Texte den 27.11.2026.
 **Sessions:** eine Koordinations-Session (git, Bundles, `data/index.json`, Sitemap, Feed, STATUS, Übergabe) und 12 parallele Sessions im selben Ordner (kein Worktree), jede mit genau einem Websuche-Workflow und eigenem Suchkontingent.
 **Gepusht:** ja, am 23.12.2026 auf Freigabe des Projekteigners.
-**Website:** seit dem 23.12.2026, 11:34 Uhr, auf Wunsch des Projekteigners wieder offline (GitHub, „Unpublish site“). Jeder Push auf `main` stellt sie wieder online, deshalb bis zur Freigabe nur lokal committen.
+**Website:** seit dem 23.12.2026, 11:34 Uhr, auf Wunsch des Projekteigners wieder offline (GitHub, „Unpublish site“). Damit ein Push sie nicht wieder einschaltet, steht die Quelle bei GitHub Pages seitdem auf „GitHub Actions“.
 
 ---
 
@@ -83,7 +83,7 @@ Stand 23.12.2026, nach dem letzten Bündeln:
 
 ## 5. Nächste Schritte
 
-1. **Website offline lassen, bis der Eigner sie freigibt.** Zum Einschalten genügt ein Push auf `main`; Quelle und Domain sind bei GitHub weiter eingetragen. Die Linkprüfung läuft montags weiter (Issue #230). Der Recherchelauf ist seit dem 23.12.2026 auf Wunsch des Eigners angehalten (GitHub → Actions → Research-Runner; einschalten mit „Enable workflow“).
+1. **Website offline lassen, bis der Eigner sie freigibt.** Zum Einschalten: GitHub → Settings → Pages → Source „Deploy from a branch“, `main`, / (root), Save. Dabei auch „Enforce HTTPS“ einschalten, das ist bisher aus. Die Linkprüfung läuft montags weiter (Issue #230). Der Recherchelauf ist seit dem 23.12.2026 auf Wunsch des Eigners angehalten (GitHub → Actions → Research-Runner; einschalten mit „Enable workflow“).
 2. **Entscheidungen des Eigners:** 13 Punkte mit Empfehlung in `docs/planung/entscheidungen-offen-2026-12-23.md`. Zuerst Impressum und Postfach.
 3. **Dezember 2026** ist noch nicht erfasst (nächste Aufholwelle). Möglicher eigener Fall: Klage von vier US-Bundesstaaten gegen neun KI-Firmen vom 16.12.2026 (Rhode Island v. OpenAI Foundation, 1:26-cv-00944).
 4. **Ältere Texte auf generisches Maskulinum umstellen:** 1.069 Falldateien, 161 davon im Titel. Nicht automatisch ersetzen, die Fälle und Artikel passen sonst nicht.
