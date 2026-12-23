@@ -130,7 +130,7 @@ Erledigt (Details: `docs/planung/übergabe-2026-10-23-redaktion-typreform-scope.
 
 **Weiter offen mit Entscheidung des Projekteigners:** B1 Impressum (Name, Anschrift, Telefon, Verantwortlicher nach § 18 MStV), B2 Finanzierungslinks (Open Collective und GitHub Sponsors liefern 404 – Konten anlegen oder Links entfernen), B3 Kontaktweg Crowdsourcing, B6 AIAAIC-Lizenz (Share-Alike), B10 Career ausblenden/Beta, B11 Radar-Pflege, B15 Personenfälle (Recherche läuft), S1, S2, S4, S8, S11, S12, S16.
 
-## G. Stand nach Übergabe #17 (veröffentlicht am 23.12.2026)
+## G. Stand nach Übergabe #17 (gepusht am 23.12.2026, Website seit demselben Tag auf Wunsch des Eigners offline)
 
 Details: `docs/planung/übergabe-2026-11-20-tl-abschluss-parallelsessions.md`. Offene Entscheidungen mit Empfehlung: `docs/planung/entscheidungen-offen-2026-12-23.md`.
 

@@ -1,11 +1,11 @@
 # Offene Entscheidungen des Projekteigners (Stand 2026-12-23)
 
-Alles hier wartet auf eine Entscheidung oder Angabe, die niemand sonst treffen kann. Wo es etwas zu entscheiden gibt, steht eine Empfehlung dabei; es genügt, mit der Nummer zu antworten („4 ja, 5 nein“). Umgesetzt ist davon bisher nur Nr. 1.
+Alles hier wartet auf eine Entscheidung oder Angabe, die niemand sonst treffen kann. Wo es etwas zu entscheiden gibt, steht eine Empfehlung dabei; es genügt, mit der Nummer zu antworten („4 ja, 5 nein“). Umgesetzt ist davon nichts.
 
 ## Zuerst
 
-1. **Veröffentlichen: erledigt am 23.12.2026** auf Freigabe des Projekteigners.
-2. **Impressum.** Auf der öffentlichen Seite stehen noch Platzhalter für Name, Anschrift, Telefon und den inhaltlich Verantwortlichen nach § 18 Abs. 2 MStV. **Gebraucht werden diese Angaben**, eingetragen sind sie in wenigen Minuten (`impressum.html`, `i18n/de.json`, `i18n/en.json`).
+1. **Wieder online gehen.** Die Website stand am 23.12.2026 kurz mit dem neuen Stand im Netz und ist seitdem auf Wunsch des Projekteigners offline. Zum Einschalten genügt ein Hochladen auf GitHub. **Empfehlung:** erst Impressum und Postfach klären (Nr. 2 und 3).
+2. **Impressum.** Auf der Seite stehen noch Platzhalter für Name, Anschrift, Telefon und den inhaltlich Verantwortlichen nach § 18 Abs. 2 MStV. **Gebraucht werden diese Angaben**, eingetragen sind sie in wenigen Minuten (`impressum.html`, `i18n/de.json`, `i18n/en.json`).
 3. **Postfach.** Bitte prüfen, ob `kontakt@aistrikemap.org` wirklich ankommt. Impressum, Datenschutzerklärung und Meldeformulare verweisen darauf, seit die Formulare keine Kontaktdaten mehr abfragen.
 
 ## Redaktion
