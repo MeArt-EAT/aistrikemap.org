@@ -30,9 +30,21 @@
   "asm:incidentType": [
     "environmental"
   ],
-  "asm:affectedRights": [],
-  "asm:affectedRights_de": [],
-  "asm:affectedRights_en": [],
+  "asm:affectedRights": [
+    "Recht auf eine gesunde Umwelt",
+    "Recht auf Gesundheit",
+    "Recht auf Information"
+  ],
+  "asm:affectedRights_de": [
+    "Recht auf eine gesunde Umwelt",
+    "Recht auf Gesundheit",
+    "Recht auf Information"
+  ],
+  "asm:affectedRights_en": [
+    "Right to a healthy environment",
+    "Right to health",
+    "Right to information"
+  ],
   "asm:actors": [
     {
       "name": "OpenAI",
@@ -46,7 +58,92 @@
   ],
   "asm:severity": 2,
   "asm:verificationLevel": 3,
-  "asm:reverseTimeline": [],
+  "asm:reverseTimeline": [
+    {
+      "date": "2019-07-22",
+      "phase": "doctrine",
+      "title": "Microsoft investiert eine Milliarde Dollar in OpenAI und wird exklusiver Cloud-Anbieter",
+      "description": "Am 22. Juli 2019 gaben Microsoft und OpenAI eine Partnerschaft bekannt: Microsoft investierte eine Milliarde US-Dollar, Azure wurde OpenAIs exklusive Cloud-Plattform, und beide wollten gemeinsam neue Azure-Supercomputing-Technik für KI entwickeln. OpenAI begründete den Schritt damit, dass seine immer leistungsfähigeren KI-Systeme viel Kapital für Rechenleistung erfordern. Die Vereinbarung sicherte die Finanzierung immer größerer Trainingsläufe ab.",
+      "title_de": "Microsoft investiert eine Milliarde Dollar in OpenAI und wird exklusiver Cloud-Anbieter",
+      "description_de": "Am 22. Juli 2019 gaben Microsoft und OpenAI eine Partnerschaft bekannt: Microsoft investierte eine Milliarde US-Dollar, Azure wurde OpenAIs exklusive Cloud-Plattform, und beide wollten gemeinsam neue Azure-Supercomputing-Technik für KI entwickeln. OpenAI begründete den Schritt damit, dass seine immer leistungsfähigeren KI-Systeme viel Kapital für Rechenleistung erfordern. Die Vereinbarung sicherte die Finanzierung immer größerer Trainingsläufe ab.",
+      "title_en": "Microsoft invests one billion dollars in OpenAI and becomes its exclusive cloud provider",
+      "description_en": "On 22 July 2019 Microsoft and OpenAI announced a partnership: Microsoft invested one billion US dollars, Azure became OpenAI's exclusive cloud platform, and the two agreed to jointly develop new Azure supercomputing technologies for AI. OpenAI justified the step by saying that its increasingly powerful AI systems require a lot of capital for computational power. The agreement secured the funding for ever larger training runs.",
+      "sources": [
+        "https://openai.com/index/microsoft-invests-in-and-partners-with-openai",
+        "https://fortune.com/2019/07/22/microsoft-openai-partnership/"
+      ]
+    },
+    {
+      "date": "2020-05-28",
+      "phase": "infrastructure",
+      "title": "OpenAI stellt GPT-3 mit 175 Milliarden Parametern vor",
+      "description": "Am 28. Mai 2020 veröffentlichte OpenAI auf arXiv das Papier 'Language Models are Few-Shot Learners' zu GPT-3, einem Sprachmodell mit 175 Milliarden Parametern - laut Papier zehnmal mehr als bei jedem früheren nicht-sparsen Sprachmodell. Nach den Angaben, die OpenAI später den Autoren der Emissionsstudie lieferte, lief das Training auf V100-Grafikprozessoren bei Microsoft Azure. Damit existierte das Modell, dessen Trainingsaufwand die Studie von 2021 bezifferte.",
+      "title_de": "OpenAI stellt GPT-3 mit 175 Milliarden Parametern vor",
+      "description_de": "Am 28. Mai 2020 veröffentlichte OpenAI auf arXiv das Papier 'Language Models are Few-Shot Learners' zu GPT-3, einem Sprachmodell mit 175 Milliarden Parametern - laut Papier zehnmal mehr als bei jedem früheren nicht-sparsen Sprachmodell. Nach den Angaben, die OpenAI später den Autoren der Emissionsstudie lieferte, lief das Training auf V100-Grafikprozessoren bei Microsoft Azure. Damit existierte das Modell, dessen Trainingsaufwand die Studie von 2021 bezifferte.",
+      "title_en": "OpenAI presents GPT-3 with 175 billion parameters",
+      "description_en": "On 28 May 2020 OpenAI published the paper 'Language Models are Few-Shot Learners' on arXiv, describing GPT-3, a language model with 175 billion parameters - according to the paper ten times more than any previous non-sparse language model. According to the figures OpenAI later supplied to the authors of the emissions study, training ran on V100 graphics processors at Microsoft Azure. This was the model whose training cost the 2021 study quantified.",
+      "sources": [
+        "https://arxiv.org/abs/2005.14165",
+        "https://arxiv.org/abs/2104.10350"
+      ]
+    },
+    {
+      "date": "2021-04-21",
+      "phase": "event",
+      "title": "Studie von Google und UC Berkeley beziffert GPT-3-Training auf 1.287 MWh und 552 Tonnen CO2e",
+      "description": "Am 21. April 2021 erschien auf arXiv die Studie 'Carbon Emissions and Large Neural Network Training' von David Patterson, Jeff Dean und sieben weiteren Autoren von Google und der UC Berkeley. Für GPT-3 schätzten sie auf Grundlage von OpenAI gelieferter Werte (V100-Leistung und -Stromaufnahme, Rechenoperationen, PUE) einen Stromverbrauch von 1.287 MWh und Emissionen von 552 Tonnen CO2-Äquivalent, gerechnet mit dem durchschnittlichen US-Strommix. Zum Vergleich führte die Studie das sparse Google-Modell GShard an, das rund 55-mal weniger Energie benötigte.",
+      "title_de": "Studie von Google und UC Berkeley beziffert GPT-3-Training auf 1.287 MWh und 552 Tonnen CO2e",
+      "description_de": "Am 21. April 2021 erschien auf arXiv die Studie 'Carbon Emissions and Large Neural Network Training' von David Patterson, Jeff Dean und sieben weiteren Autoren von Google und der UC Berkeley. Für GPT-3 schätzten sie auf Grundlage von OpenAI gelieferter Werte (V100-Leistung und -Stromaufnahme, Rechenoperationen, PUE) einen Stromverbrauch von 1.287 MWh und Emissionen von 552 Tonnen CO2-Äquivalent, gerechnet mit dem durchschnittlichen US-Strommix. Zum Vergleich führte die Studie das sparse Google-Modell GShard an, das rund 55-mal weniger Energie benötigte.",
+      "title_en": "Study by Google and UC Berkeley puts GPT-3 training at 1,287 MWh and 552 tonnes of CO2e",
+      "description_en": "On 21 April 2021 the study 'Carbon Emissions and Large Neural Network Training' by David Patterson, Jeff Dean and seven further authors from Google and UC Berkeley appeared on arXiv. For GPT-3 they estimated, based on values supplied by OpenAI (V100 performance and power draw, compute operations, PUE), an electricity consumption of 1,287 MWh and emissions of 552 tonnes of CO2 equivalent, calculated with the average US grid mix. For comparison the study cited the sparse Google model GShard, which needed about 55 times less energy.",
+      "sources": [
+        "https://arxiv.org/abs/2104.10350",
+        "https://fortune.com/2021/04/21/ai-carbon-footprint-reduce-environmental-impact-of-tech-google-research-study/"
+      ]
+    },
+    {
+      "date": "2022-11",
+      "phase": "consequences",
+      "title": "BLOOM-Vergleich führt GPT-3 mit 502 Tonnen als emissionsstärkstes Sprachmodell",
+      "description": "Im November 2022 veröffentlichte der BigScience-Workshop das Papier zum offenen Sprachmodell BLOOM mit einer Vergleichstabelle der Trainingsemissionen: GPT-3 mit 1.287 MWh und 502 Tonnen CO2-Äquivalent, Gopher mit 352 Tonnen, OPT mit 70 Tonnen und BLOOM mit 25 Tonnen. Den niedrigen BLOOM-Wert erklärt das Papier mit der geringen CO2-Intensität des genutzten Stromnetzes. Stanfords AI Index 2023 griff den Vergleich im April 2023 auf; laut Gizmodo hatte GPT-3 unter den vier Modellen den höchsten Ausstoß und den höchsten Stromverbrauch.",
+      "title_de": "BLOOM-Vergleich führt GPT-3 mit 502 Tonnen als emissionsstärkstes Sprachmodell",
+      "description_de": "Im November 2022 veröffentlichte der BigScience-Workshop das Papier zum offenen Sprachmodell BLOOM mit einer Vergleichstabelle der Trainingsemissionen: GPT-3 mit 1.287 MWh und 502 Tonnen CO2-Äquivalent, Gopher mit 352 Tonnen, OPT mit 70 Tonnen und BLOOM mit 25 Tonnen. Den niedrigen BLOOM-Wert erklärt das Papier mit der geringen CO2-Intensität des genutzten Stromnetzes. Stanfords AI Index 2023 griff den Vergleich im April 2023 auf; laut Gizmodo hatte GPT-3 unter den vier Modellen den höchsten Ausstoß und den höchsten Stromverbrauch.",
+      "title_en": "BLOOM comparison lists GPT-3 at 502 tonnes as the most emission-intensive language model",
+      "description_en": "In November 2022 the BigScience Workshop published the paper on the open language model BLOOM with a comparison table of training emissions: GPT-3 at 1,287 MWh and 502 tonnes of CO2 equivalent, Gopher at 352 tonnes, OPT at 70 tonnes and BLOOM at 25 tonnes. The paper attributes the low BLOOM figure to the low carbon intensity of the energy grid used. Stanford's AI Index 2023 took up the comparison in April 2023; according to Gizmodo, GPT-3 had the highest emissions and the highest power consumption of the four models.",
+      "sources": [
+        "https://arxiv.org/pdf/2211.05100",
+        "https://gizmodo.com/chatgpt-ai-openai-carbon-emissions-stanford-report-1850288635"
+      ]
+    },
+    {
+      "date": "2023-12",
+      "phase": "consequences",
+      "title": "Studie zu Nutzungsemissionen: Betrieb kann Trainingsausstoß binnen Wochen übersteigen",
+      "description": "Anfang Dezember 2023 berichtete MIT Technology Review über eine noch nicht begutachtete Studie eines Teams um Sasha Luccioni (Hugging Face), die die Emissionen aus der Nutzung von KI-Modellen für zehn verbreitete Aufgaben schätzte. Demnach übersteigen die Emissionen der alltäglichen Nutzung die des Trainings großer Modelle bei weitem. Bei sehr populären Modellen wie ChatGPT könne es laut Luccioni nur wenige Wochen dauern, bis die Nutzungsemissionen die Trainingsemissionen übertreffen.",
+      "title_de": "Studie zu Nutzungsemissionen: Betrieb kann Trainingsausstoß binnen Wochen übersteigen",
+      "description_de": "Anfang Dezember 2023 berichtete MIT Technology Review über eine noch nicht begutachtete Studie eines Teams um Sasha Luccioni (Hugging Face), die die Emissionen aus der Nutzung von KI-Modellen für zehn verbreitete Aufgaben schätzte. Demnach übersteigen die Emissionen der alltäglichen Nutzung die des Trainings großer Modelle bei weitem. Bei sehr populären Modellen wie ChatGPT könne es laut Luccioni nur wenige Wochen dauern, bis die Nutzungsemissionen die Trainingsemissionen übertreffen.",
+      "title_en": "Study on usage emissions: operation can exceed training emissions within weeks",
+      "description_en": "In early December 2023 MIT Technology Review reported on a not yet peer-reviewed study by a team led by Sasha Luccioni (Hugging Face) that estimated the emissions from using AI models for ten popular tasks. According to it, the emissions from day-to-day use far exceed those from training large models. For very popular models such as ChatGPT, Luccioni said, it could take just a couple of weeks for usage emissions to exceed training emissions.",
+      "sources": [
+        "https://www.technologyreview.com/2023/12/05/1084417/ais-carbon-footprint-is-bigger-than-you-think/",
+        "https://www.technologyreview.com/2023/12/01/1084189/making-an-image-with-generative-ai-uses-as-much-energy-as-charging-your-phone/"
+      ]
+    },
+    {
+      "date": "2025-08-02",
+      "phase": "consequences",
+      "title": "EU-KI-Verordnung: Dokumentationspflicht zum Energieverbrauch von KI-Modellen greift",
+      "description": "Seit dem 2. August 2025 gelten die Pflichten der EU-KI-Verordnung für Anbieter von KI-Modellen mit allgemeinem Verwendungszweck (Artikel 53). Nach Anhang XI muss die technische Dokumentation den bekannten oder geschätzten Energieverbrauch des Modells enthalten; ist er unbekannt, darf er anhand der eingesetzten Rechenressourcen geschätzt werden. Die Dokumentation ist dem KI-Büro und den nationalen Behörden auf Anfrage vorzulegen.",
+      "title_de": "EU-KI-Verordnung: Dokumentationspflicht zum Energieverbrauch von KI-Modellen greift",
+      "description_de": "Seit dem 2. August 2025 gelten die Pflichten der EU-KI-Verordnung für Anbieter von KI-Modellen mit allgemeinem Verwendungszweck (Artikel 53). Nach Anhang XI muss die technische Dokumentation den bekannten oder geschätzten Energieverbrauch des Modells enthalten; ist er unbekannt, darf er anhand der eingesetzten Rechenressourcen geschätzt werden. Die Dokumentation ist dem KI-Büro und den nationalen Behörden auf Anfrage vorzulegen.",
+      "title_en": "EU AI Act: duty to document the energy consumption of AI models takes effect",
+      "description_en": "Since 2 August 2025 the obligations of the EU AI Act for providers of general-purpose AI models (Article 53) have applied. Under Annex XI the technical documentation must contain the known or estimated energy consumption of the model; where it is unknown, it may be estimated from the computational resources used. The documentation must be provided to the AI Office and the national authorities on request.",
+      "sources": [
+        "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53",
+        "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-11"
+      ]
+    }
+  ],
   "asm:sources": [
     {
       "url": "https://www.technologyreview.com/2023/12/05/1084417/ais-carbon-footprint-is-bigger-than-you-think/",
