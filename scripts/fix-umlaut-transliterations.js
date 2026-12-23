@@ -546,7 +546,7 @@ try {
 
 // Build word-boundary regex from keys, case-insensitive.
 const ALL_KEYS = Object.keys(FIX_MAP);
-const FIX_RE = new RegExp('\\b(' + ALL_KEYS.join('|') + ')\\b', 'gi');
+const FIX_RE = new RegExp('(?<![A-Za-zÄÖÜäöüß0-9_])(' + ALL_KEYS.join('|') + ')(?![A-Za-zÄÖÜäöüß0-9_])', 'gi');
 
 // Compound-Suffix-Regex: matched die Wurzel am Wortende, egal ob die Wurzel
 // allein steht ("Behorde") oder als Suffix in einem Kompositum ("Grenzbehorde").
@@ -666,10 +666,24 @@ function walkAndFix(obj, fieldStack, stats) {
     if (changed > 0) {
       stats.fields++;
       stats.replacements += changed;
+      stats.pairs.push([obj, fixed]);
     }
     return fixed;
   }
   return obj;
+}
+
+// Replace only the changed strings in the file text, so that line endings and
+// inline arrays stay as they are. Re-serializes only if that is not possible
+// (string stored with other escapes, or the same text in a protected field).
+function replaceInText(raw, pairs, fixed) {
+  let out = raw;
+  for (const [before, after] of pairs) {
+    out = out.split(JSON.stringify(before)).join(JSON.stringify(after));
+  }
+  if (JSON.stringify(JSON.parse(out)) === JSON.stringify(fixed)) return out;
+  const eol = raw.includes('\r\n') ? '\r\n' : '\n';
+  return (JSON.stringify(fixed, null, 2) + '\n').replace(/\n/g, eol);
 }
 
 function main() {
@@ -687,11 +701,10 @@ function main() {
       console.error(`  PARSE ERROR ${path.basename(file)}: ${e.message}`);
       continue;
     }
-    const stats = { fields: 0, replacements: 0 };
+    const stats = { fields: 0, replacements: 0, pairs: [] };
     const fixed = walkAndFix(obj, [], stats);
     if (stats.replacements > 0) {
-      // Re-serialize with same indentation as original (2-space).
-      const out = JSON.stringify(fixed, null, 2) + '\n';
+      const out = replaceInText(raw, stats.pairs, fixed);
       if (!DRY_RUN) fs.writeFileSync(file, out, 'utf8');
       changedFiles.push({ name: path.basename(file), ...stats });
       totalFiles++;
