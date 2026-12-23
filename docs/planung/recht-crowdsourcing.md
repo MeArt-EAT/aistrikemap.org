@@ -4,6 +4,8 @@
 
 **Disclaimer:** Diese Dokumentation ist eine **redaktionelle Risiko-Einschätzung**, keine Rechtsberatung. Vor produktiver Inbetriebnahme der Crowdsourcing-Pipeline soll juristisches Review durch einen IT-Recht-/Medienrecht-Anwalt erfolgen.
 
+**Nachtrag 2026-12-23:** Die Meldeformulare fragen weder Klarnamen noch E-Mail-Adresse ab. Eine Meldung über GitHub ist mit dem Absenden sofort öffentlich, eine vertrauliche Abfrage ist auf diesem Weg nicht möglich. Die früheren Felder versprachen das Gegenteil und sind entfernt. Vertrauliche Hinweise laufen über die E-Mail-Adresse im Impressum. Abschnitt 3 (optionale Felder) und Abschnitt 4 beschreiben den ursprünglichen Plan. Sie gelten erst wieder, wenn es einen eigenen geschützten Meldeweg gibt.
+
 ---
 
 ## 1. Ausgangslage — warum diese Doku

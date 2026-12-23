@@ -31,16 +31,21 @@ const StrikeMap = (function () {
       zoomControl: false
     });
 
+    // Without bounds Leaflet also asks for tiles beside the world; Esri answers those with
+    // a light "Map data not yet available" image.
+    var WORLD_BOUNDS = [[-85.0511, -180], [85.0511, 180]];
     // CARTO basemaps serve an 'API KEY REQUIRED' watermark to keyless clients since 2026-10;
     // Esri's dark gray canvas needs no key (base layer + separate label layer).
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &middot; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       noWrap: true,
+      bounds: WORLD_BOUNDS,
       maxZoom: 19,
       maxNativeZoom: 16
     }).addTo(map);
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
       noWrap: true,
+      bounds: WORLD_BOUNDS,
       maxZoom: 19,
       maxNativeZoom: 16
     }).addTo(map);

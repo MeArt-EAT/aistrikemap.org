@@ -11,7 +11,7 @@ body:
         **Wichtig vorab:**
         - Quellen sind **zwingend** erforderlich (mindestens 2, mindestens eine journalistisch).
         - Der Betreiber prüft jeden Fall vor Veröffentlichung (Rechte Dritter, Quellen-Belastbarkeit). Reine Behauptungen ohne Quellen werden abgelehnt.
-        - Datenschutz: optional kannst du Klarname + Kontakt angeben — das verbleibt **ausschließlich** bei der Redaktion (separater interner Speicher), wird **nicht** öffentlich. Details in der [Datenschutzerklärung](https://aistrikemap.org/datenschutz.html).
+        - Datenschutz: Diese Meldung ist mit dem Absenden **sofort öffentlich** sichtbar, auch dein GitHub-Name. Bitte trage keine privaten Kontaktdaten ein. Vertrauliche Hinweise bitte per E-Mail an die Adresse im [Impressum](https://aistrikemap.org/impressum.html). Details in der [Datenschutzerklärung](https://aistrikemap.org/datenschutz.html).
         - Konzept und Schema: [docs/planung/recht-crowdsourcing.md](https://github.com/MeArt-EAT/aistrikemap.org/blob/main/docs/planung/recht-crowdsourcing.md) + [data/labor-impact-cases/_schema.md](https://github.com/MeArt-EAT/aistrikemap.org/blob/main/data/labor-impact-cases/_schema.md)
 
   - type: input
@@ -113,18 +113,6 @@ body:
       description: "Methodische Vorbehalte, Widersprüche zwischen Quellen, Outsourcing-/Reversal-Aspekte, Beobachtungen zur Asymmetrie zwischen abgebauten und neu geschaffenen Stellen."
       placeholder: "z. B. CEO-Memo Juni vs. Earnings-Call Oktober widersprüchlich; ursprüngliche Ankündigung später ausgeweitet von 8k auf 10k."
 
-  - type: input
-    id: contact_name
-    attributes:
-      label: "Klarname (optional, nicht öffentlich)"
-      description: "Wird ausschließlich für Rückfragen genutzt. Verbleibt im internen Redaktions-Speicher, NICHT im öffentlichen Repository. Anonyme Meldungen sind möglich, aber wir können dann keine Rückfragen stellen — ggf. wird der Fall ohne Klärung verworfen."
-
-  - type: input
-    id: contact_email
-    attributes:
-      label: "E-Mail-Kontakt (optional, nicht öffentlich)"
-      placeholder: "kontakt@example.com"
-
   - type: checkboxes
     id: terms
     attributes:
@@ -134,5 +122,5 @@ body:
           required: true
         - label: "Ich verstehe, dass Tatsachenbehauptungen quellengestützt sein müssen, Werturteile klar als Wertung markiert werden, und dass die Redaktion vor Veröffentlichung prüft (Diskreditierungs-Schutz Firmen + Personen, DSGVO)."
           required: true
-        - label: "Ich bin einverstanden, dass die öffentlichen Felder dieses Beitrags unter CC BY-NC-SA 4.0 veröffentlicht werden. Klarname und Kontakt-E-Mail (falls angegeben) verbleiben ausschließlich im internen Redaktions-Speicher."
+        - label: "Ich bin einverstanden, dass dieser Beitrag unter CC BY-NC-SA 4.0 veröffentlicht wird. Mir ist bekannt, dass er mit dem Absenden öffentlich sichtbar ist."
           required: true

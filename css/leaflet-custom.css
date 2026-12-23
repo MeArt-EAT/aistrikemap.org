@@ -1,8 +1,8 @@
 /* Leaflet Customizations for AIStrikeMap Dark Theme */
 
-/* Map background for loading state */
+/* Map background: ocean colour of the Esri tiles, so the area beside the world blends in */
 .leaflet-container {
-  background: #1a1a2e;
+  background: #232227;
 }
 
 /* Attribution */
@@ -424,11 +424,6 @@
   font-family: var(--font-mono);
 }
 
-/* Adjust footer when ticker is visible */
-.has-ticker .site-footer {
-  margin-bottom: 36px;
-}
-
 /* Keep the last detail-panel entries clear of the ticker overlay */
 .has-ticker .detail-panel__body {
   padding-bottom: calc(1.25rem + 36px);
@@ -451,10 +446,6 @@
 
   .strike-ticker__date {
     display: none;
-  }
-
-  .has-ticker .site-footer {
-    margin-bottom: 30px;
   }
 
   .has-ticker .detail-panel__body {

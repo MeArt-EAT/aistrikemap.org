@@ -1,6 +1,6 @@
 # i18n-Audit-Report
 
-Erzeugt von `scripts/audit-i18n.js`. 11 HTML-Seiten, 490 Keys (de) / 490 (en).
+Erzeugt von `scripts/audit-i18n.js`. 11 HTML-Seiten, 491 Keys (de) / 491 (en).
 
 ## Befunde: 0
 

@@ -4,13 +4,14 @@
 
 /* Header */
 .site-header {
+  position: relative; /* anchor for the collapsed menu */
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 1rem;
   background: var(--bg-surface);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  z-index: 1000;
+  z-index: 1100; /* above filter and detail panels (1000) */
   flex-shrink: 0;
 }
 
@@ -39,6 +40,7 @@
 
 .site-nav a {
   color: var(--text-secondary);
+  white-space: nowrap;
   font-size: 0.875rem;
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius);
@@ -83,6 +85,7 @@
 /* Language switcher */
 .lang-switcher {
   display: inline-flex;
+  flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--radius);
   overflow: hidden;

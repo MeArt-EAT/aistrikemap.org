@@ -237,16 +237,21 @@ const Career = (function () {
       maxBounds: [[-60, -180], [85, 180]],
       maxBoundsViscosity: 1.0
     });
+    // Without bounds Leaflet also asks for tiles beside the world; Esri answers those with
+    // a light "Map data not yet available" image.
+    const WORLD_BOUNDS = [[-85.0511, -180], [85.0511, 180]];
     // CARTO basemaps serve an 'API KEY REQUIRED' watermark to keyless clients since 2026-10;
     // Esri's dark gray canvas needs no key (base layer + separate label layer).
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &middot; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       noWrap: true,
+      bounds: WORLD_BOUNDS,
       maxZoom: 6,
       maxNativeZoom: 16
     }).addTo(leafletMap);
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
       noWrap: true,
+      bounds: WORLD_BOUNDS,
       maxZoom: 6,
       maxNativeZoom: 16
     }).addTo(leafletMap);
@@ -332,7 +337,7 @@ const Career = (function () {
       empty.innerHTML =
         '<p>' + t('career.detail.noData', 'Für diese Beruf-Land-Kombination liegt noch kein Datenpunkt vor.') + '</p>' +
         '<p class="career-detail__hint">' +
-        t('career.detail.hint', 'Schicht-A-Bulk-Import ist die nächste Welle. Bis dahin Schicht B (OECD) und Schicht C (Frey/Osborne) als Fallback geplant.') +
+        t('career.detail.hint', 'Geplant sind Zahlen der nationalen Arbeitsämter, ersatzweise Schätzungen der OECD und von Frey/Osborne.') +
         '</p>';
       body.appendChild(empty);
       return;

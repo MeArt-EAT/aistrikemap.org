@@ -605,6 +605,16 @@ Im Original prüfen:
 
 Danach Langslug entfernen und Verweise darauf bereinigen: index.json, sitemap.xml, scripts/workflows/*-2026-10-23.json, _tl-welle-6-slugs.json. Die Verweise auf das Original (asm:relatedIncidents in russland-doppelganger, research-topics.json) bleiben gültig.
 
+## Nachtrag 2026-12-23: ein weiteres Paar
+
+Beim Abarbeiten der Prüferhinweise aufgefallen, in den Zahlen oben nicht enthalten. Ebenfalls **nicht umgesetzt**, Freigabe wie bei den übrigen Paaren.
+
+### 84. `anthropic-claude-gtg1002-cyberangriff-china` + `global-chinesische-hacker-gtg-1002-nutzen-anthropics-claude-fuer-ersten-dokumentierten-ki`
+
+- **Bleibt:** `anthropic-claude-gtg1002-cyberangriff-china`
+- **Begründung:** Beide beschreiben dieselbe Kampagne der Gruppe GTG-1002 mit Claude Code gegen rund 30 Ziele (September 2025, Bericht von Anthropic im November 2025). Gleiche Akteure, gleiches Ereignis, derselbe Anthropic-Bericht als Quelle. Der erste Fall hat sechs statt drei Quellen, schreibt die Zuordnung zu China ausdrücklich Anthropic zu und nennt die Zweifel von Sicherheitsforschern.
+- **Übernehmen:** Quellen The Hacker News und The Record. **Nicht** übernehmen: den Zeitleisten-Eintrag „China baut staatliche KI-Cybergruppen für offensive Operationen aus", er ist nicht belegt.
+
 ## Teil-Dubletten (22)
 
 ### 1. `usa-apple-face-id-kann-brueder-nicht-unterscheiden-2017` + `usa-apple-face-id-kann-eineiige-zwillinge-nicht-zuverlaessig-unterscheiden-2017`

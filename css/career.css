@@ -10,6 +10,7 @@
 /* --- Layout-Wrapper ------------------------------------------------------- */
 
 .career-wrapper {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: clamp(1rem, 2.5vw, 2rem);
@@ -31,6 +32,17 @@
   color: var(--color-text-secondary);
   font-size: clamp(0.95rem, 1.4vw, 1.05rem);
   max-width: 70ch;
+  line-height: 1.5;
+}
+
+.career-header__notice {
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0.85rem;
+  max-width: 70ch;
+  border-left: 3px solid var(--color-accent, #f39c12);
+  background: var(--color-surface-elevated, rgba(255, 255, 255, 0.04));
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
   line-height: 1.5;
 }
 
@@ -583,6 +595,12 @@
   .career-filter-label,
   .career-mode-toggle {
     width: 100%;
+  }
+
+  /* the 14rem basis would become a height in the stacked layout */
+  .career-filter-label {
+    flex: 0 0 auto;
+    min-width: 0;
   }
 
   .career-mode-toggle {

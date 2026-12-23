@@ -12,8 +12,8 @@
     padding: 0.5rem 0.6rem;
   }
 }
-/* Mobile */
-@media (max-width: 768px) {
+/* Collapsed menu: the full menu needs about 1050px in German */
+@media (max-width: 1080px) {
   .nav-toggle {
     display: block;
   }
@@ -33,7 +33,9 @@
   .site-nav.open {
     display: flex;
   }
-
+}
+/* Mobile */
+@media (max-width: 768px) {
   .incident-counter {
     top: 0.5rem;
     right: 0.5rem;
