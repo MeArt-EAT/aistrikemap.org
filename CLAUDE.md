@@ -113,6 +113,7 @@ Each incident JSON-LD file contains:
 - **Regenerate feed**: `node scripts/generate-feed.js` (Atom feed at `feed.xml`)
 - **Sync manifest**: `node scripts/sync-index.js` after bulk edits (types, retractions, context cases) keeps `data/index.json` in line with the incident files
 - **Regenerate sitemap**: `node scripts/generate-sitemap.js` (static pages + all non-retracted incidents + radar; lastmod from `asm:metadata.lastUpdated`)
+- **Regenerate social preview image**: `node scripts/generate-og-image.js` after `bundle-incidents.js` (writes `img/og-image.svg` + `img/og-image.png` with current counts and real incident dots; PNG via installed Chrome/Edge, referenced as `og:image` on all pages)
 - **Add i18n string**: Add key to both `i18n/de.json` and `i18n/en.json`
 - **Audit translations**: `node scripts/audit-bilingual-incidents.js` — prüft jede Incident-Datei auf DE↔EN-Konsistenz, fehlende EN-Felder, Längen-Plausibilität, Eigennamen-Erhaltung UND CLAUDE.md-Umlaut-Compliance (Kategorie `umlaut_transliteration`). Schreibt Report nach `audit-translation-report.md`.
 - **Fix Umlaut-Transliterationen**: `node scripts/fix-umlaut-transliterations.js` — fixt automatisch `ae/oe/ue/ss` → `ä/ö/ü/ß` in DE-Feldern für eine kuratierte Wortliste. Idempotent. Nach Lauf: `node scripts/bundle-incidents.js`. Typisch nach KI-generierten Incident-Batches anwenden.
