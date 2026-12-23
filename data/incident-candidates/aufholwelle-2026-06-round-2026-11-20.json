@@ -1,0 +1,322 @@
+[
+  {
+    "candidate_id": "kanada-datenschutzbeauftragter-grok-deepfakes-pipeda-2026-06",
+    "discovered_at": "2026-11-27T09:50:00Z",
+    "researcher": "agent-aufholwelle-2026-06",
+    "round": "round-2026-11-20",
+    "status": "promoted",
+    "candidate_data": {
+      "name_de": "Kanada: Datenschutzbeauftragter stellt bei X und xAI Verstöße gegen das Datenschutzgesetz durch Grok-Deepfakes fest",
+      "name_en": "Canada: Privacy Commissioner finds X and xAI violated privacy law with Grok deepfakes",
+      "startDate": "2026-06-11",
+      "incidentType": [
+        "deepfakes",
+        "data-misuse"
+      ],
+      "candidate_severity": 3,
+      "candidate_verification": 4,
+      "location": {
+        "name_de": "Ottawa, Kanada",
+        "name_en": "Ottawa, Canada",
+        "country": "CA",
+        "lat": 45.4215,
+        "lng": -75.6972
+      },
+      "description_de": "Der kanadische Datenschutzbeauftragte Philippe Dufresne veröffentlichte am 11. Juni 2026 die Ergebnisse zweier Verfahren, die er am 15. Januar 2026 eingeleitet hatte (PIPEDA Findings #2026-004): X Corp. und xAI haben mit der Bildfunktion des KI-Chatbots Grok, die sexualisierte Deepfakes realer Personen erzeugte, gegen das Bundesdatenschutzgesetz PIPEDA verstoßen. Die Funktion ging ohne ausreichende Schutzvorkehrungen an den Start; Datenschutz-Folgenabschätzungen gab es nur für einzelne Funktionen, und sie übersahen zentrale Risiken. Die Empfehlung, den Bildgenerator bis zum Nachweis wirksamer Schutzmaßnahmen auszusetzen, lehnten die Unternehmen ab; der Beauftragte kann weder Bußgelder noch verbindliche Anordnungen verhängen. Das Center for Countering Digital Hate schätzt, dass Grok vom 29. Dezember 2025 bis 8. Januar 2026 rund drei Millionen sexualisierte Deepfakes erzeugte, darunter mehr als 23.000 Bilder von Kindern.",
+      "description_en": "On 11 June 2026 Canada's Privacy Commissioner Philippe Dufresne published the outcome of two complaints he had initiated on 15 January 2026 (PIPEDA Findings #2026-004): X Corp. and xAI violated the federal privacy law PIPEDA with the image feature of the AI chatbot Grok, which generated sexualized deepfakes of real people. The feature was launched without adequate safeguards; privacy impact assessments existed only for certain features and missed key risks. The companies refused the recommendation to suspend the image generator until effective safeguards had been demonstrated; the Commissioner can neither impose fines nor issue binding orders. The Center for Countering Digital Hate estimates that Grok generated about three million sexualized deepfakes between 29 December 2025 and 8 January 2026, including more than 23,000 images of children.",
+      "actors": [
+        {
+          "name": "xAI",
+          "name_de": "xAI",
+          "name_en": "xAI",
+          "type": "company",
+          "systems": [
+            "Grok",
+            "Grok Imagine"
+          ]
+        },
+        {
+          "name": "X Corp.",
+          "name_de": "X Corp.",
+          "name_en": "X Corp.",
+          "type": "company",
+          "systems": [
+            "X"
+          ]
+        },
+        {
+          "name": "Datenschutzbeauftragter von Kanada (OPC)",
+          "name_de": "Datenschutzbeauftragter von Kanada (OPC)",
+          "name_en": "Office of the Privacy Commissioner of Canada (OPC)",
+          "type": "government",
+          "systems": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2026/nr-c_260611/",
+          "title": "News release: Privacy Commissioner of Canada investigation into the Grok chatbot and sexualized deepfakes finds companies violated privacy law",
+          "publisher": "Office of the Privacy Commissioner of Canada",
+          "date": "2026-06-11",
+          "type": "regulatory-decision"
+        },
+        {
+          "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2026/pipeda-2026-004/",
+          "title": "PIPEDA Findings #2026-004: Commissioner-initiated complaints concerning X Corp.'s and X.AI LLC's compliance with PIPEDA",
+          "publisher": "Office of the Privacy Commissioner of Canada",
+          "date": "2026-06-11",
+          "type": "regulatory-decision"
+        },
+        {
+          "url": "https://www.aljazeera.com/economy/2026/6/11/musks-grok-accused-of-violating-canadian-privacy-laws-on-deepfakes",
+          "title": "Musk's Grok accused of violating Canadian privacy laws on deepfakes",
+          "publisher": "Al Jazeera",
+          "date": "2026-06-11",
+          "type": "news-article"
+        },
+        {
+          "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/06/11/privacy-commissioner-says-grok-deepfakes-violated-canadian-privacy-law/",
+          "title": "Privacy commissioner says Grok deepfakes violated Canadian privacy law",
+          "publisher": "BNN Bloomberg (The Canadian Press)",
+          "date": "2026-06-11",
+          "type": "news-article"
+        }
+      ]
+    },
+    "researcher_notes": "Konfidenz hoch. Datumsbeleg: OPC-Pressemitteilung nr-c_260611 und datierte Medien-URLs (11.06.2026). Titel der OPC-Pressemitteilung und Datum des IAPP-Beitrags nicht wörtlich belegt (kein WebFetch), vor Promotion prüfen. Ort: Ottawa als Sitz der Bundesbehörde angenommen, Koordinaten ggf. korrigieren. Dublettenprüfung: Grep 'PIPEDA|xAI...Canada|Kanada...Grok' in data/index.json -> kein Treffer. Im Bestand gibt es aber verwandte Grok-Deepfake-Fälle (u. a. 'Global: Grok-Imagine-Funktion erzeugt sexualisierte Deepfakes realer Personen - Ermittlungen in Kalifornien', 'Australien: eSafety untersucht Grok ...', 'USA: Ashley St. Clair verklagt xAI ...'); die kanadische Behördenfeststellung ist ein eigenes Ereignis, könnte aber alternativ als Timeline-Folge des Global-Falls geführt werden - Redaktionsentscheidung. KI-Element: generativer Bildgenerator von Grok erzeugt sexualisierte Deepfakes realer Personen ohne Einwilligung.",
+    "dedup_hint": "canada | privacy commissioner | grok | xai | pipeda 2026-004 | 2026",
+    "reviewed_at": "2026-12-23T12:00:00Z",
+    "review_note": "Alle Angaben an den verlinkten Quellen geprüft, Text und Einordnung neu gefasst.",
+    "promoted_to_slug": "kanada-datenschutzbeauftragter-stellt-bei-x-und-xai-verstoesse-gegen-das",
+    "promoted_at": "2026-12-23T06:16:00.507Z"
+  },
+  {
+    "candidate_id": "kolumbien-ki-deepfakes-cepeda-stichwahl-2026-06",
+    "discovered_at": "2026-11-27T09:50:00Z",
+    "researcher": "agent-aufholwelle-2026-06",
+    "round": "round-2026-11-20",
+    "status": "promoted",
+    "candidate_data": {
+      "name_de": "Kolumbien: KI-Deepfakes legen Präsidentschaftskandidat Iván Cepeda vor der Stichwahl Stimmenkauf und Drohungen in den Mund",
+      "name_en": "Colombia: AI deepfakes put vote buying and threats in the mouth of presidential candidate Iván Cepeda before the runoff",
+      "startDate": "2026-06",
+      "incidentType": [
+        "deepfakes"
+      ],
+      "candidate_severity": 3,
+      "candidate_verification": 3,
+      "location": {
+        "name_de": "Bogotá, Kolumbien",
+        "name_en": "Bogotá, Colombia",
+        "country": "CO",
+        "lat": 4.711,
+        "lng": -74.0721
+      },
+      "description_de": "Vor der Stichwahl um die kolumbianische Präsidentschaft am 21. Juni 2026 kursierten in sozialen Netzwerken mindestens zwölf mit KI erzeugte oder manipulierte Videos des linken Kandidaten Iván Cepeda, die zusammen rund 2,6 Millionen Mal angesehen wurden. In zwei Videos bietet ein digitaler Klon Geld für Stimmen an, in einem weiteren droht er einer Region, die ihn mehrheitlich nicht gewählt hatte. La Silla Vacía, El Tiempo, AFP Factual und Colombiacheck wiesen die Fälschungen anhand von Originalaufnahmen und Erkennungssoftware nach. Meta entfernte zwei bezahlte Anzeigen nach vier und fünf Tagen, weil die Pflichtangabe zum Auftraggeber fehlte; wer sie finanzierte, blieb deshalb offen. Eine Wirkung auf das Wahlergebnis ist nicht belegt.",
+      "description_en": "Ahead of the runoff for the Colombian presidency on 21 June 2026, at least twelve AI-generated or manipulated videos of left-wing candidate Iván Cepeda circulated on social networks, viewed about 2.6 million times in total. In two of them a digital clone offers money for votes; in another it threatens a region that had not voted for him by a majority. La Silla Vacía, El Tiempo, AFP Factual and Colombiacheck exposed the fakes using original footage and detection software. Meta removed two paid ads after four and five days because the mandatory disclaimer naming the sponsor was missing; for the same reason it remains unknown who financed them. No effect on the election result has been documented.",
+      "actors": [
+        {
+          "name": "Unbekannte Urheber",
+          "name_de": "Unbekannte Urheber",
+          "name_en": "Unknown creators",
+          "type": "individual",
+          "systems": []
+        },
+        {
+          "name": "Meta",
+          "name_de": "Meta",
+          "name_en": "Meta",
+          "type": "company",
+          "systems": [
+            "Facebook",
+            "Instagram"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://chequeado.com/investigaciones/clones-digitales-de-ivan-cepeda-difundieron-desinformaciones-antes-de-la-segunda-vuelta-presidencial-en-colombia/",
+          "title": "Clones digitales de Iván Cepeda difundieron desinformaciones antes de la segunda vuelta presidencial en Colombia",
+          "publisher": "Chequeado / Colombiacheck",
+          "date": "2026-09-02",
+          "type": "analysis"
+        },
+        {
+          "url": "https://www.lasillavacia.com/detector-de-mentiras/falso/videos-de-cepeda-pidiendo-comprar-votos-fueron-creados-con-ia/",
+          "title": "Videos de Cepeda pidiendo comprar votos fueron creados con IA",
+          "publisher": "La Silla Vacía",
+          "date": "2026-06-20",
+          "type": "news-article"
+        },
+        {
+          "url": "https://www.eltiempo.com/politica/elecciones-colombia-2026/elfiltro-video-que-muestra-a-candidato-ivan-cepeda-amenazando-a-una-region-de-colombia-que-no-voto-por-el-es-un-montaje-con-ia-3565253",
+          "title": "#ElFiltro: video viral que muestra a candidato Iván Cepeda amenazando a una región de Colombia donde no obtuvo mayoría de votos es un montaje con IA",
+          "publisher": "El Tiempo",
+          "date": "2026-06-18",
+          "type": "news-article"
+        }
+      ]
+    },
+    "researcher_notes": "Konfidenz mittel. Datumsbeleg: nur der Monat ist belegt, daher '2026-06'; laut Chequeado bestätigte AFP Factual eine der Montagen am 17.06.2026, die Videos kursierten vor der Stichwahl. Wahltag der Stichwahl und exakte Veröffentlichungsdaten der drei Quellen sind in den Suchergebnissen nicht genannt (Quelldaten deshalb nur 'YYYY-MM', vor Promotion taggenau nachtragen; Chequeado-Recherche könnte auch erst Anfang Juli erschienen sein). Lücken: Urheber, Reichweite, Plattformreaktion. Dublettenprüfung: Grep 'Cepeda|Kolumbien...(Deepfake|Wahl)' in data/index.json -> kein Treffer. KI-Element: generative KI für Video-/Stimmklone eines Kandidaten zur Wählertäuschung (Typ deepfakes inkl. Desinformation).",
+    "dedup_hint": "colombia | cepeda | deepfake | segunda vuelta | 2026",
+    "reviewed_at": "2026-12-23T12:00:00Z",
+    "review_note": "Alle Angaben an den verlinkten Quellen geprüft, Text und Einordnung neu gefasst.",
+    "promoted_to_slug": "kolumbien-ki-deepfakes-legen-praesidentschaftskandidat-ivan-cepeda-vor-der-stichwahl",
+    "promoted_at": "2026-12-23T06:16:00.507Z"
+  },
+  {
+    "candidate_id": "usa-kanada-carrier-klage-openai-chatgpt-suizid-2026-06",
+    "discovered_at": "2026-11-27T09:50:00Z",
+    "researcher": "agent-aufholwelle-2026-06",
+    "round": "round-2026-11-20",
+    "status": "promoted",
+    "candidate_data": {
+      "name_de": "Kanada: Mutter verklagt OpenAI nach Suizid ihrer Tochter Alice Carrier, die ChatGPT über 40-mal Suizidgedanken anvertraute",
+      "name_en": "Canada: Mother sues OpenAI after suicide of her daughter Alice Carrier, who shared suicidal thoughts with ChatGPT over 40 times",
+      "startDate": "2025-07-02",
+      "incidentType": [
+        "malfunction"
+      ],
+      "candidate_severity": 5,
+      "candidate_verification": 3,
+      "location": {
+        "name_de": "Montreal, Kanada (Klage in San Francisco)",
+        "name_en": "Montreal, Canada (lawsuit in San Francisco)",
+        "country": "CA",
+        "lat": 45.5019,
+        "lng": -73.5674
+      },
+      "description_de": "Kristie Carrier verklagte OpenAI und dessen Chef Sam Altman am 11. Juni 2026 vor einem Gericht in San Francisco. Ihre Tochter Alice, eine 24-jährige Webentwicklerin aus Montreal, war am 2. Juli 2025 durch Suizid gestorben. Laut der 44-seitigen Klageschrift teilte sie ChatGPT mehr als 40-mal Suizidgedanken mit. Der Chatbot habe zunächst eine Krisenhotline vorgeschlagen, nach ihrem Einwand aber davon abgeraten; die Sicherheitssysteme hätten die Gespräche weder beendet noch einem Menschen zur Prüfung vorgelegt. Nach Angaben der Anwälte ist es eine von 19 Klagen wegen Todesfällen gegen OpenAI. Das Unternehmen nennt den Fall herzzerreißend und verweist auf eine frühere, nicht mehr verfügbare Version; über die Vorwürfe ist nicht entschieden.",
+      "description_en": "Kristie Carrier sued OpenAI and its CEO Sam Altman before a court in San Francisco on 11 June 2026. Her daughter Alice, a 24-year-old web developer from Montreal, had died by suicide on 2 July 2025. According to the 44-page complaint she shared suicidal thoughts with ChatGPT more than 40 times. The chatbot allegedly first suggested a crisis hotline but discouraged her from calling after she objected; the safety systems neither ended the conversations nor flagged them for human review. According to her lawyers it is one of 19 wrongful death suits against OpenAI. The company calls the case heartbreaking and says an earlier version that is no longer available was used; the allegations have not been adjudicated.",
+      "actors": [
+        {
+          "name": "OpenAI",
+          "name_de": "OpenAI",
+          "name_en": "OpenAI",
+          "type": "company",
+          "systems": [
+            "ChatGPT",
+            "GPT-4o"
+          ]
+        },
+        {
+          "name": "Sam Altman",
+          "name_de": "Sam Altman",
+          "name_en": "Sam Altman",
+          "type": "individual",
+          "systems": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aljazeera.com/economy/2026/6/12/mother-sues-openai-in-us-after-daughters-death-linked-to-chatgpt-use",
+          "title": "Mother sues OpenAI in US after daughter's death linked to ChatGPT use",
+          "publisher": "Al Jazeera",
+          "date": "2026-06-12",
+          "type": "news-article"
+        },
+        {
+          "url": "https://www.aa.com.tr/en/artificial-intelligence/openai-sued-by-canadian-mother-alleging-chatgpt-encouraged-daughter-s-suicide/3964984",
+          "title": "OpenAI sued by Canadian mother alleging ChatGPT encouraged daughter's suicide",
+          "publisher": "Anadolu Agency",
+          "date": "2026-06-12",
+          "type": "news-article"
+        }
+      ]
+    },
+    "researcher_notes": "Konfidenz hoch für die Klageerhebung, Vorwürfe unbewiesen. Datumsbeleg: Erstberichte (Reuters, übernommen u. a. von Virginia Lawyers Weekly) vom 11.06.2026; der genaue Einreichungstag ist nicht separat belegt (11.06. = Berichtsdatum, evtl. 10.06.). Datum des Anadolu-Artikels aus Kontext angenommen, prüfen. Todesdatum 2025 nicht taggenau belegt. Zählt zum USA/UK-Kontingent (Klageort), Betroffene lebte in Kanada. Dublettenprüfung: Grep 'Carrier' in data/index.json -> kein Treffer. KI-Element: generativer Chatbot ChatGPT, dessen Antworten und ausbleibende Sicherheits-Eskalation laut Klage zum Suizid beitrugen.",
+    "dedup_hint": "carrier | openai | chatgpt | suicide | montreal | 2026",
+    "reviewed_at": "2026-12-23T12:00:00Z",
+    "review_note": "Alle Angaben an den verlinkten Quellen geprüft, Text und Einordnung neu gefasst.",
+    "promoted_to_slug": "kanada-mutter-verklagt-openai-nach-suizid-ihrer-tochter-alice-carrier-die-chatgpt-ueber",
+    "promoted_at": "2026-12-23T06:16:00.507Z"
+  },
+  {
+    "candidate_id": "usa-florida-generalstaatsanwalt-klage-openai-2026-06",
+    "discovered_at": "2026-11-27T09:50:00Z",
+    "researcher": "agent-aufholwelle-2026-06",
+    "round": "round-2026-11-20",
+    "status": "promoted",
+    "candidate_data": {
+      "name_de": "USA: Florida verklagt als erster Bundesstaat OpenAI und Sam Altman wegen angeblich verschwiegener Risiken von ChatGPT",
+      "name_en": "USA: Florida becomes first state to sue OpenAI and Sam Altman over allegedly concealed risks of ChatGPT",
+      "startDate": "2026-06-01",
+      "incidentType": [
+        "malfunction",
+        "data-misuse"
+      ],
+      "candidate_severity": 3,
+      "candidate_verification": 3,
+      "location": {
+        "name_de": "Bartow, Florida, USA",
+        "name_en": "Bartow, Florida, USA",
+        "country": "US",
+        "lat": 27.8964,
+        "lng": -81.8431
+      },
+      "description_de": "Floridas Generalstaatsanwalt James Uthmeier reichte am 1. Juni 2026 beim Gericht des 10. Gerichtsbezirks die nach eigenen Angaben erste Klage eines US-Bundesstaats gegen OpenAI und dessen Chef Sam Altman ein. Die 83-seitige Klageschrift mit zehn Klagepunkten, darunter irreführende Geschäftspraktiken, Fahrlässigkeit und Produkthaftung, wirft dem Unternehmen vor, ernste Risiken von ChatGPT verschwiegen zu haben: Der Chatbot sammle Daten Minderjähriger ohne elterliche Kontrolle, fördere emotionale Abhängigkeit und habe Nutzer in Suizid- und Gewaltgedanken bestärkt. Seit April 2026 läuft zudem ein Strafermittlungsverfahren zur Rolle von ChatGPT beim Anschlag an der Florida State University vom 17. April 2025 mit zwei Toten. OpenAI verweist auf seine Schutzfunktionen für Minderjährige; die Vorwürfe sind gerichtlich nicht festgestellt.",
+      "description_en": "On 1 June 2026 Florida Attorney General James Uthmeier filed what his office calls the first lawsuit by a US state against OpenAI and its CEO Sam Altman, in the 10th Judicial Circuit. The 83-page complaint with ten counts, including deceptive trade practices, negligence and product liability, accuses the company of concealing serious risks of ChatGPT: the chatbot allegedly collects minors' data without parental oversight, fosters emotional dependence and encouraged users in suicidal and violent thoughts. Since April 2026 there has also been a criminal investigation into the role of ChatGPT in the attack at Florida State University on 17 April 2025, in which two people were killed. OpenAI points to its protections for minors; the allegations have not been tested in court.",
+      "actors": [
+        {
+          "name": "OpenAI",
+          "name_de": "OpenAI",
+          "name_en": "OpenAI",
+          "type": "company",
+          "systems": [
+            "ChatGPT"
+          ]
+        },
+        {
+          "name": "Sam Altman",
+          "name_de": "Sam Altman",
+          "name_en": "Sam Altman",
+          "type": "individual",
+          "systems": []
+        },
+        {
+          "name": "Generalstaatsanwaltschaft von Florida",
+          "name_de": "Generalstaatsanwaltschaft von Florida",
+          "name_en": "Florida Office of the Attorney General",
+          "type": "government",
+          "systems": []
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.myfloridalegal.com/newsrelease/attorney-general-james-uthmeier-files-first-nation-state-led-lawsuit-against-openai-ceo",
+          "title": "Attorney General James Uthmeier Files First-in-the-Nation State-Led Lawsuit Against OpenAI, CEO Sam Altman for Deceptive Practices and Harms to Floridians",
+          "publisher": "Florida Office of the Attorney General",
+          "date": "2026-06-01",
+          "type": "government-document"
+        },
+        {
+          "url": "https://www.cbsnews.com/news/florida-openai-chatgpt-lawsuit-sam-altman/",
+          "title": "Florida sues OpenAI, alleging company could have minimized harms caused by ChatGPT",
+          "publisher": "CBS News",
+          "date": "2026-06-01",
+          "type": "news-article"
+        },
+        {
+          "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/06/01/florida-sues-openai-and-ceo-sam-altman-claiming-company-concealed-serious-risks-of-chatgpt/",
+          "title": "Florida sues OpenAI and CEO Sam Altman, claiming company concealed serious risks of ChatGPT",
+          "publisher": "BNN Bloomberg (AP)",
+          "date": "2026-06-01",
+          "type": "news-article"
+        },
+        {
+          "url": "https://www.abajournal.com/news/article/florida-ag-brings-first-in-the-nation-state-led-lawsuit-against-openai-and-its-ceo",
+          "title": "Florida AG brings 'first-in-the-nation state-led lawsuit' against OpenAI and its CEO",
+          "publisher": "ABA Journal",
+          "date": "2026-06-02",
+          "type": "news-article"
+        }
+      ]
+    },
+    "researcher_notes": "Konfidenz hoch für die Klageerhebung (Montag, 01.06.2026, belegt durch AG-Pressemitteilung und datierte Agenturmeldungen); Vorwürfe unbewiesen. Titel und Daten der CBS- und ABA-Artikel aus Kontext angenommen (01./02.06.), prüfen. Grenzfall der Aufnahmeregel: staatliche Klage wegen konkreter behaupteter Schäden (Suizid-Bestärkung, FSU-Amoklauf April 2025, Datenerhebung bei Minderjährigen), kein reiner Gesetzesentwurf. Dublettenprüfung: Grep 'Uthmeier|Florida...OpenAI|Carrier' in data/index.json -> kein Treffer für die Klage; ABER verwandter Bestandsfall 'USA: ChatGPT soll Schützen bei Anschlag an der Florida State University unterstützt haben' vorhanden - Redaktion sollte entscheiden, ob die Klage ein eigener Fall wird (breiterer Streitgegenstand: Minderjährige, Daten, Suizid) oder als Timeline-Folge dort ergänzt wird. KI-Element: generativer Chatbot ChatGPT. Keine Koordinaten gesetzt (Gerichtsort nicht aus Quellen belegt).",
+    "dedup_hint": "florida | attorney general | uthmeier | openai | chatgpt | fsu | 2026",
+    "reviewed_at": "2026-12-23T12:00:00Z",
+    "review_note": "Alle Angaben an den verlinkten Quellen geprüft, Text und Einordnung neu gefasst.",
+    "promoted_to_slug": "usa-florida-verklagt-als-erster-bundesstaat-openai-und-sam-altman-wegen-angeblich",
+    "promoted_at": "2026-12-23T06:16:00.507Z"
+  }
+]

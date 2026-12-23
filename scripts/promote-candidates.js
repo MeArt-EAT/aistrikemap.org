@@ -199,7 +199,7 @@ function mapSourceType(t) {
   const allowed = new Set([
     'news-article', 'research-paper', 'ngo-report', 'government-document',
     'court-filing', 'legal-ruling', 'regulatory-decision', 'encyclopedia',
-    'analysis', 'whistleblower-document'
+    'analysis', 'whistleblower-document', 'primary-source', 'company-statement'
   ]);
   return allowed.has(t) ? t : 'news-article';
 }
@@ -213,8 +213,8 @@ function buildSourceEntries(candidate) {
     date: s.date || '',
     type: mapSourceType(s.type),
     'asm:linkHealth': 'unverified',
-    title_de: s.title || '',
-    title_en: s.title || ''
+    title_de: s.title_de || s.title || '',
+    title_en: s.title_en || s.title || ''
   }));
 }
 
@@ -224,8 +224,8 @@ function buildActorEntries(candidate) {
     name: a.name || '',
     type: a.type || 'organization',
     'asm:systems': Array.isArray(a.systems) ? a.systems : [],
-    name_de: a.name || '',
-    name_en: a.name || ''
+    name_de: a.name_de || a.name || '',
+    name_en: a.name_en || a.name || ''
   }));
 }
 
