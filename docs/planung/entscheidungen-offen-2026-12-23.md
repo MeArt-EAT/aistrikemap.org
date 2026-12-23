@@ -1,10 +1,10 @@
 # Offene Entscheidungen des Projekteigners (Stand 2026-12-23)
 
-Alles hier wartet auf eine Entscheidung oder Angabe, die niemand sonst treffen kann. Wo es etwas zu entscheiden gibt, steht eine Empfehlung dabei; es genügt, mit der Nummer zu antworten („4 ja, 5 nein“). Umgesetzt ist davon nichts.
+Alles hier wartet auf eine Entscheidung oder Angabe, die niemand sonst treffen kann. Wo es etwas zu entscheiden gibt, steht eine Empfehlung dabei; es genügt, mit der Nummer zu antworten („4 ja, 5 nein“). Umgesetzt ist davon bisher nur Nr. 1.
 
 ## Zuerst
 
-1. **Veröffentlichen.** Alle Arbeiten seit dem 30.10.2026 liegen nur auf diesem Rechner. Mit dem Hochladen auf GitHub gehen sie sofort online. **Empfehlung: ja.** Die Live-Seite hat derzeit ein Handy-Menü, das sich nicht bedienen lässt, und ein Meldeformular, das Vertraulichkeit verspricht, die es auf GitHub nicht gibt. Beides ist hier behoben.
+1. **Veröffentlichen: erledigt am 23.12.2026** auf Freigabe des Projekteigners.
 2. **Impressum.** Auf der öffentlichen Seite stehen noch Platzhalter für Name, Anschrift, Telefon und den inhaltlich Verantwortlichen nach § 18 Abs. 2 MStV. **Gebraucht werden diese Angaben**, eingetragen sind sie in wenigen Minuten (`impressum.html`, `i18n/de.json`, `i18n/en.json`).
 3. **Postfach.** Bitte prüfen, ob `kontakt@aistrikemap.org` wirklich ankommt. Impressum, Datenschutzerklärung und Meldeformulare verweisen darauf, seit die Formulare keine Kontaktdaten mehr abfragen.
 
@@ -25,7 +25,7 @@ Alles hier wartet auf eine Entscheidung oder Angabe, die niemand sonst treffen k
 7. **Fälle mit Namen von Privatpersonen.** Rund 227 Fälle nennen Beschuldigte, Festgenommene oder Verurteilte. Es fehlt eine Regel, wann ein Name bleibt. **Empfehlung:** Namen nur bei Amtsträgern, bei Personen, die selbst an die Öffentlichkeit gegangen sind, und bei rechtskräftigen Urteilen; sonst Beschreibung ohne Namen.
 8. **Drei Einträge selbst lesen.**
    - **Radar-Lage zu Anthropic** und **Fall „Claude-Modelle dringen in vier Fällen in fremde Systeme ein“:** Die Texte hat ein Modell dieser Firma geschrieben. Sie folgen denselben Maßstäben wie der Fall zu OpenAI, ein zweiter Blick gehört trotzdem dazu. Der Anthropic-Fall steht auf Prüfstufe 3, der OpenAI-Fall auf 4: Bei OpenAI hat auch das betroffene Unternehmen den Hergang dargestellt, bei Anthropic nur die Firma und ihr Testpartner.
-   - **Radar-Lage zu Gaza:** Sie beruht auf der Recherche vom November. Eine Gegenprüfung gab es nicht, weil der Zugriff auf ihre Quellen in dieser Sitzung abgelehnt wurde. Bitte die Links vor dem Veröffentlichen ansehen.
+   - **Radar-Lage zu Gaza:** Sie beruht auf der Recherche vom November. Eine Gegenprüfung gab es nicht, weil der Zugriff auf ihre Quellen in dieser Sitzung abgelehnt wurde. Bitte die Links ansehen.
 
 ## Recht
 
@@ -34,6 +34,6 @@ Alles hier wartet auf eine Entscheidung oder Angabe, die niemand sonst treffen k
 
 ## Betrieb
 
-11. **Wöchentlicher Recherchelauf.** Er lief seit Juli jeden Sonntag „grün“, fand aber nichts. Er ist repariert, jedoch nur ohne Netz getestet. Nach dem Hochladen startet er wieder und verbraucht API-Guthaben, grob geschätzt 5 bis 9 Dollar je Woche (nicht gemessen). **Empfehlung:** den ersten Lauf ansehen, dann über den Umfang entscheiden. Wer das nicht will, schaltet den Zeitplan in `.github/workflows/research-runner.yml` ab.
+11. **Wöchentlicher Recherchelauf.** Er lief seit Juli jeden Sonntag „grün“, fand aber nichts. Er ist repariert, jedoch nur ohne Netz getestet. Am Sonntag, 27.12.2026, um 03:00 UTC startet er wieder und verbraucht API-Guthaben, grob geschätzt 5 bis 9 Dollar je Woche (nicht gemessen). **Empfehlung:** den ersten Lauf ansehen, dann über den Umfang entscheiden. Wer das nicht will, schaltet den Zeitplan in `.github/workflows/research-runner.yml` ab.
 12. **Spenden-Links.** Open Collective und GitHub Sponsors sind ausgeblendet, weil es die Konten nicht gibt. **Empfehlung:** so lassen, bis Konten bestehen.
 13. **Seite „Berufe“.** Sie enthält erst einen Datenpunkt und trägt jetzt den Hinweis „Im Aufbau“. **Empfehlung:** so lassen; ausblenden geht mit einer Zeile je Seite.

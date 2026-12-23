@@ -4,7 +4,7 @@
 **Vorgänger:** #16 (2026-10-30, Promotion der 73 Kandidaten, TL-Wellen 1/2a/4, B14, S17)
 **Hinweis zum Datum:** Dieser Entwurf und die Dateinamen der Aufholwelle nennen den 20.11.2026 als Tag der Parallel-Sessions, die Radar-Entwürfe und zwei Commit-Texte den 27.11.2026.
 **Sessions:** eine Koordinations-Session (git, Bundles, `data/index.json`, Sitemap, Feed, STATUS, Übergabe) und 12 parallele Sessions im selben Ordner (kein Worktree), jede mit genau einem Websuche-Workflow und eigenem Suchkontingent.
-**Gepusht:** nein. Die Commits liegen lokal; der Push (= Deployment) wartet auf die Freigabe des Projekteigners.
+**Gepusht:** ja, am 23.12.2026 auf Freigabe des Projekteigners (Push = Deployment).
 
 ---
 
@@ -82,8 +82,8 @@ Stand 23.12.2026, nach dem letzten Bündeln:
 
 ## 5. Nächste Schritte
 
-1. **Push auf Freigabe des Eigners.** Danach live ansehen: Karte, Handy-Menü, Meldeformulare, Vorschaubild. Am folgenden Sonntag laufen Linkprüfung (Issue #230 aktualisiert sich selbst) und Recherchelauf (verbraucht API-Guthaben).
-2. **Entscheidungen des Eigners:** 13 Punkte mit Empfehlung in `docs/planung/entscheidungen-offen-2026-12-23.md`, zuerst Impressum und Postfach.
+1. **Linkprüfung und Recherchelauf ansehen.** Die Linkprüfung startet mit dem Push und danach montags um 06:00 UTC (Issue #230 aktualisiert sich selbst). Der erste echte Recherchelauf folgt am Sonntag, 27.12.2026, um 03:00 UTC und verbraucht API-Guthaben.
+2. **Entscheidungen des Eigners:** 13 Punkte mit Empfehlung in `docs/planung/entscheidungen-offen-2026-12-23.md`. Nr. 1 (Veröffentlichen) ist erledigt, als Nächstes Impressum und Postfach.
 3. **Dezember 2026** ist noch nicht erfasst (nächste Aufholwelle). Möglicher eigener Fall: Klage von vier US-Bundesstaaten gegen neun KI-Firmen vom 16.12.2026 (Rhode Island v. OpenAI Foundation, 1:26-cv-00944).
 4. **Ältere Texte auf generisches Maskulinum umstellen:** 1.069 Falldateien, 161 davon im Titel. Nicht automatisch ersetzen, die Fälle und Artikel passen sonst nicht.
 5. **Wikipedia-Quellen ersetzen:** 566 Timelines nennen Wikipedia, 489 Einträge stützen sich allein darauf.
