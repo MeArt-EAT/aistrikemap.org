@@ -21,8 +21,12 @@
  * gemäß data/incident-candidates/_schema.md. Claude generiert das via
  * Tool-Use (deklariert below) — kein freies Prosa-Parsing nötig.
  *
- * Modell: Claude Sonnet 4.5. Web-Search-Server-Tool aktiviert, max 25
- * Searches pro Topic. Output-Cap pro Topic-Run: 6000 max-output-Tokens.
+ * Modell: siehe MODEL (Nachfolger von Claude Sonnet 4.5, das seit 2026-11-30
+ * abgeschaltet ist und nur noch 404 liefert). Web-Search-Server-Tool aktiviert,
+ * Grenzen siehe MAX_WEB_SEARCHES_PER_TOPIC und MAX_OUTPUT_TOKENS.
+ *
+ * Exit-Code 1, wenn kein einziges Topic gelingt; sonst 0 (einzelne Fehler
+ * erscheinen als GitHub-Warnung).
  */
 'use strict';
 
@@ -31,15 +35,28 @@ const path = require('path');
 
 // --- Configuration -----------------------------------------------------------
 
-const MODEL = process.env.RESEARCH_MODEL || 'claude-sonnet-4-5-20250929';
+const MODEL = process.env.RESEARCH_MODEL || 'claude-sonnet-5-6';
 const API_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
-const MAX_OUTPUT_TOKENS = 5000;
+// Das Modell denkt immer mit; Denk-Tokens zählen in dieses Limit hinein.
+const MAX_OUTPUT_TOKENS = 16000;
+const EFFORT = 'medium';
+// Lehnt der Sicherheitsfilter ein Topic ab, übernimmt serverseitig ein Ersatzmodell
+// (Beta-Header nötig; Haiku-Modelle unterstützen das nicht).
+const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
+// Lange Suchläufe pausiert die API mit stop_reason "pause_turn".
+const MAX_PAUSE_RESUMES = 4;
 const MAX_WEB_SEARCHES_PER_TOPIC = 5;
 // Pause zwischen Topics, damit das 30k-input-tokens/minute-Rate-Limit
 // (Tier 1 Anthropic) eingehalten wird. Ein Topic-Call inkl. web_search-
 // Snippets liegt typisch bei 20-30k Input-Tokens.
 const INTER_TOPIC_DELAY_MS = parseInt(process.env.RESEARCH_DELAY_MS || '75000', 10);
+
+// Abbruch, wenn die ersten n Topics alle an einem dauerhaften Fehler scheitern
+// (HTTP 400/401/403/404: ungültiger Key, kein Guthaben, abgeschaltetes Modell).
+// Vorher liefen solche Runs 38 Minuten lang ins Leere und endeten grün.
+const MAX_LEADING_FAILURES = 3;
+const PERMANENT_HTTP_ERRORS = [400, 401, 403, 404];
 
 const TOPICS_FILE = path.join(__dirname, 'research-topics.json');
 const OUTPUT_DIR = path.join(__dirname, '..', 'data', 'incident-candidates');
@@ -134,7 +151,7 @@ function buildUserPrompt(topic, roundId) {
     'Ziel-Zeitfenster: ' + (topic.time_window || 'letzte 24 Monate'),
     'Suggested searches (Inspiration, nicht zwingend): ' + (topic.suggested_searches || []).map(s => '"' + s + '"').join(', '),
     '',
-    'Ziel-Menge: 15-25 verifizierte Kandidaten.',
+    'Ziel-Menge: 5-12 verifizierte Kandidaten.',
     '',
     dedupList ?
       'WICHTIG — Anti-Duplikat-Liste (NICHT eintragen, sind im Bestand): ' + dedupList + '. Falls du auf einen passenden Fall stößt, der mit einem dieser Slugs überlappt: überspringen ODER als Timeline-Extension markieren via researcher_notes="extends: <slug>".' :
@@ -145,8 +162,8 @@ function buildUserPrompt(topic, roundId) {
     'discovered_at: aktuelle UTC-ISO-Zeit pro Eintrag.',
     '',
     'Workflow:',
-    '  1) Aggressiver Web-Search-Sweep im Topic-Scope.',
-    '  2) Für vielversprechende Treffer: zweite Recherche-Runde zur Bestätigung (Cross-Source).',
+    '  1) Gezielte Suchen im Topic-Scope (insgesamt höchstens ' + MAX_WEB_SEARCHES_PER_TOPIC + ').',
+    '  2) Für vielversprechende Treffer: eine davon zur Bestätigung durch eine zweite Quelle nutzen.',
     '  3) Kandidaten strukturieren.',
     '  4) Wenn fertig: save_candidates aufrufen mit dem kompletten Array.',
     '',
@@ -156,13 +173,31 @@ function buildUserPrompt(topic, roundId) {
 
 // --- API call ----------------------------------------------------------------
 
+async function postMessage(body) {
+  const headers = {
+    'content-type': 'application/json',
+    'x-api-key': process.env.ANTHROPIC_API_KEY,
+    'anthropic-version': ANTHROPIC_VERSION
+  };
+  if (body.fallbacks) headers['anthropic-beta'] = FALLBACK_BETA;
+
+  const res = await fetch(API_URL, { method: 'POST', headers, body: JSON.stringify(body) });
+  if (!res.ok) {
+    const text = await res.text();
+    const err = new Error('Anthropic API ' + res.status + ': ' + text.slice(0, 500));
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+
 async function callAnthropicWithWebSearch(systemPrompt, userPrompt) {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error('ANTHROPIC_API_KEY env var is required.');
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY env var is required.');
 
   const body = {
     model: MODEL,
     max_tokens: MAX_OUTPUT_TOKENS,
+    output_config: { effort: EFFORT },
     system: systemPrompt,
     messages: [
       { role: 'user', content: userPrompt }
@@ -191,21 +226,26 @@ async function callAnthropicWithWebSearch(systemPrompt, userPrompt) {
     ]
   };
 
-  const res = await fetch(API_URL, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': ANTHROPIC_VERSION
-    },
-    body: JSON.stringify(body)
-  });
+  if (!/haiku/.test(MODEL)) body.fallbacks = 'default';
 
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error('Anthropic API ' + res.status + ': ' + text.slice(0, 500));
+  const usage = { input_tokens: 0, output_tokens: 0 };
+  for (let i = 0; i <= MAX_PAUSE_RESUMES; i++) {
+    const resp = await postMessage(body);
+    usage.input_tokens += (resp.usage && resp.usage.input_tokens) || 0;
+    usage.output_tokens += (resp.usage && resp.usage.output_tokens) || 0;
+    if (resp.stop_reason === 'refusal') {
+      const category = resp.stop_details && resp.stop_details.category;
+      throw new Error('Topic vom Sicherheitsfilter abgelehnt (refusal' + (category ? ', ' + category : '') + ').');
+    }
+    // Abgeschnittene Antwort: das Kandidaten-Array wäre unvollständig.
+    if (resp.stop_reason === 'max_tokens') {
+      throw new Error('Antwort bei ' + MAX_OUTPUT_TOKENS + ' Output-Tokens abgeschnitten (max_tokens).');
+    }
+    if (resp.stop_reason !== 'pause_turn') return Object.assign({}, resp, { usage });
+    // Pausierte Antwort unverändert zurückgeben, die API macht dort weiter.
+    body.messages.push({ role: 'assistant', content: resp.content });
   }
-  return res.json();
+  throw new Error('Suchlauf nach ' + MAX_PAUSE_RESUMES + ' Fortsetzungen noch nicht beendet (pause_turn).');
 }
 
 // Walk response.content for the save_candidates tool_use input.
@@ -276,6 +316,10 @@ async function main(argv) {
 
   const system = buildSystemPrompt();
   const summary = [];
+  let succeeded = 0;
+  let failed = 0;
+  let permanent = 0;
+  let lastError = '';
 
   for (let i = 0; i < selected.length; i++) {
     const topic = selected[i];
@@ -302,9 +346,17 @@ async function main(argv) {
       const debug = candidates.length === 0 ? ' [no candidates; blocks=' + summarizeResponseBlocks(resp) + ']' : '';
       console.log('      candidates=' + candidates.length + ' input_tokens=' + (usage.input_tokens || '?') + ' output_tokens=' + (usage.output_tokens || '?') + debug);
       summary.push({ topic: topic.slug, candidates: candidates.length, file: outFile });
+      succeeded++;
     } catch (err) {
-      console.error('      FAILED: ' + (err.message || err).slice(0, 300));
+      failed++;
+      if (PERMANENT_HTTP_ERRORS.includes(err.status)) permanent++;
+      lastError = String(err.message || err).replace(/\s+/g, ' ').slice(0, 300);
+      console.error('      FAILED: ' + lastError);
       summary.push({ topic: topic.slug, error: (err.message || String(err)).slice(0, 200), file: outFile });
+      if (succeeded === 0 && permanent >= MAX_LEADING_FAILURES) {
+        console.error('      Abbruch: dauerhafter API-Fehler bei allen bisherigen ' + failed + ' Topics.');
+        break;
+      }
     }
   }
 
@@ -320,6 +372,14 @@ async function main(argv) {
   }
   console.log('  ----');
   console.log('  ' + (total + '').padStart(4) + '  total candidates');
+
+  // Fehler sichtbar machen: ohne einen einzigen Erfolg ist der Run rot.
+  if (failed > 0) {
+    const level = succeeded === 0 ? 'error' : 'warning';
+    console.log('::' + level + '::research-runner: ' + failed + ' Topic(s) gescheitert, ' + succeeded + ' erfolgreich. Letzter Fehler: ' + lastError);
+    if (succeeded === 0) process.exitCode = 1;
+  }
+  return { succeeded: succeeded, failed: failed };
 }
 
 if (require.main === module) {
@@ -330,6 +390,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  main,
   buildSystemPrompt,
   buildUserPrompt,
   extractCandidatesFromResponse,
