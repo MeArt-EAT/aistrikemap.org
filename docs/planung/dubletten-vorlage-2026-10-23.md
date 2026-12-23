@@ -605,15 +605,21 @@ Im Original prüfen:
 
 Danach Langslug entfernen und Verweise darauf bereinigen: index.json, sitemap.xml, scripts/workflows/*-2026-10-23.json, _tl-welle-6-slugs.json. Die Verweise auf das Original (asm:relatedIncidents in russland-doppelganger, research-topics.json) bleiben gültig.
 
-## Nachtrag 2026-12-23: ein weiteres Paar
+## Nachtrag 2026-12-23: zwei weitere Paare
 
-Beim Abarbeiten der Prüferhinweise aufgefallen, in den Zahlen oben nicht enthalten. Ebenfalls **nicht umgesetzt**, Freigabe wie bei den übrigen Paaren.
+Beim Abarbeiten der Prüferhinweise und der Kandidatenreste aufgefallen, in den Zahlen oben nicht enthalten. Ebenfalls **nicht umgesetzt**, Freigabe wie bei den übrigen Paaren.
 
 ### 84. `anthropic-claude-gtg1002-cyberangriff-china` + `global-chinesische-hacker-gtg-1002-nutzen-anthropics-claude-fuer-ersten-dokumentierten-ki`
 
 - **Bleibt:** `anthropic-claude-gtg1002-cyberangriff-china`
 - **Begründung:** Beide beschreiben dieselbe Kampagne der Gruppe GTG-1002 mit Claude Code gegen rund 30 Ziele (September 2025, Bericht von Anthropic im November 2025). Gleiche Akteure, gleiches Ereignis, derselbe Anthropic-Bericht als Quelle. Der erste Fall hat sechs statt drei Quellen, schreibt die Zuordnung zu China ausdrücklich Anthropic zu und nennt die Zweifel von Sicherheitsforschern.
 - **Übernehmen:** Quellen The Hacker News und The Record. **Nicht** übernehmen: den Zeitleisten-Eintrag „China baut staatliche KI-Cybergruppen für offensive Operationen aus", er ist nicht belegt.
+
+### 85. `oesterreich-ki-ams-algorithmus` + `oesterreich-datenschutzbehoerde-stoppte-ams-arbeitsmarkt-algorithmus-2020`
+
+- **Bleibt:** `oesterreich-ki-ams-algorithmus`
+- **Begründung:** Beide beschreiben denselben Algorithmus des Arbeitsmarktservice (AMS) mit drei Chancenklassen und denselben Stopp durch die Datenschutzbehörde im August 2020. Der erste Fall hat vier statt zwei Quellen und reicht bis zum Ausgang des Rechtsstreits 2025.
+- **Übernehmen:** das genaue Datum 19.08.2020 mit der Eurofound-Quelle, den Eintrag zur Entwicklung durch Synthesis Forschung ab 2016 und die Kritik von Forschern und AlgorithmWatch vom Oktober 2019.
 
 ## Teil-Dubletten (22)
 

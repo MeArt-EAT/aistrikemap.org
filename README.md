@@ -11,7 +11,7 @@
 
 **EN:** AIStrikeMap is an investigative research platform mapping AI-related human rights incidents globally. Each documented incident is presented as a reverse timeline – tracing the path from technical infrastructure through underlying doctrine to the concrete event and its consequences (Infrastructure → Doctrine → Event → Consequences). The platform reveals how AI and algorithmic systems are embedded in decision chains affecting human rights.
 
-Stand / Status (2026-10-23): rund 2.300 gezählte Vorfälle in über 110 Ländern, alle mit Reverse Timeline, zweisprachig DE/EN.
+Stand / Status (2026-12-23): rund 2.400 gezählte Vorfälle in über 110 Ländern, alle mit Reverse Timeline, zweisprachig DE/EN.
 
 ## Features
 
