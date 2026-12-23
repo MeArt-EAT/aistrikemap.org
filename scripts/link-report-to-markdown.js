@@ -27,12 +27,14 @@ const MAX_CHARS = 60000; // GitHub rejects issue bodies above 65,536 characters
 const TOP_HOSTS = 25;
 
 function statusKey(d) {
+  // Answered fine, but with the site's home page instead of the article.
+  if (d.status >= 200 && d.status < 300) return 'home page';
   if (d.status) return String(d.status);
   var err = String(d.error || '').toLowerCase();
-  if (/abort|timeout|timed out/.test(err)) return 'timeout';
-  if (/enotfound|getaddrinfo/.test(err)) return 'dns';
-  if (/certificate|ssl|tls/.test(err)) return 'tls';
-  if (/econnrefused|econnreset|socket|fetch failed/.test(err)) return 'connection';
+  if (/abort|timeout|timed out|timedout/.test(err)) return 'timeout';
+  if (/enotfound|eai_again|getaddrinfo/.test(err)) return 'dns';
+  if (/cert|ssl|tls|unable_to_/.test(err)) return 'tls';
+  if (/econnrefused|econnreset|socket|und_err|fetch failed/.test(err)) return 'connection';
   return 'error';
 }
 
@@ -53,12 +55,12 @@ dead.forEach(function (d) {
   const h = hostOf(d.url);
   byHost.set(h, (byHost.get(h) || 0) + 1);
 });
-// Most actionable first: gone (404/410), unreachable hosts, server errors;
-// bot-wall answers (401/403/406/429) last - they are usually live pages
-// that block the CI runner and would otherwise fill the whole issue.
+// Most actionable first: gone (404/410), unreachable hosts, server errors.
+// Bot-wall answers (401/403/406/429) are counted as "blocked" by the checker;
+// they only show up here, and last, in reports written before that change.
 const BOT_WALL = { '401': 1, '403': 1, '406': 1, '429': 1 };
 function rank(k) {
-  if (k === '404' || k === '410') return 0;
+  if (k === '404' || k === '410' || k === 'home page') return 0;
   if (k === 'dns' || k === 'tls' || k === 'connection' || k === 'error') return 1;
   if (/^5\d\d$/.test(k) || k === 'timeout') return 2;
   if (BOT_WALL[k]) return 4;
@@ -75,6 +77,7 @@ head.push('**Total:** ' + r.total + '  ');
 head.push('**OK:** ' + (c.ok || 0) + '  ');
 head.push('**Paywall:** ' + (c.paywall || 0) + '  ');
 head.push('**Archived:** ' + (c.archived || 0) + '  ');
+head.push('**Blocked:** ' + (c.blocked || 0) + ' (page refuses automated requests, most likely alive)  ');
 head.push('**Dead:** ' + (c.dead || 0));
 if (dead.length) {
   head.push('');

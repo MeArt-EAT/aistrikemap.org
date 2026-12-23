@@ -7,7 +7,7 @@
  *   - URL cache at data/link-cache.json with 7-day TTL: skips URLs whose
  *     last successful check is younger than the TTL.
  *   - UA rotation across 3 realistic browser user-agents per retry.
- *   - Categorises results into { ok, paywall, archived, dead } instead of
+ *   - Categorises results into { ok, paywall, archived, blocked, dead } instead of
  *     a binary broken/ok split. These categories are written into
  *     asm:linkHealth on each source object (only with --apply).
  *
@@ -98,6 +98,9 @@ const BOT_BLOCKED_DOMAINS = [
   'theharvardpoliticalreview.com',
 ];
 
+// Answers that say "no robots", not "no page".
+const BOT_WALL_STATUS = [401, 403, 406, 409, 429, 451];
+
 /* --------------------------- cache ------------------------------------- */
 
 function loadCache() {
@@ -131,9 +134,26 @@ function matchesDomain(host, list) {
   return list.some(function (d) { return host === d || host.endsWith('.' + d); });
 }
 
-function classify(url, status, err) {
+// An article address that ends up on the bare home page: the article is gone,
+// the site just does not say so ("soft 404").
+function landedOnHomePage(url, finalUrl) {
+  if (!finalUrl) return false;
+  try {
+    var from = new URL(url);
+    var to = new URL(finalUrl);
+    var isDeep = from.pathname.replace(/\/+$/, '') !== '' || from.search !== '';
+    return isDeep && to.pathname.replace(/\/+$/, '') === '' && to.search === '';
+  } catch (e) {
+    return false;
+  }
+}
+
+function classify(url, status, err, finalUrl) {
   var host = hostnameOf(url);
   if (matchesDomain(host, ARCHIVE_DOMAINS)) return 'archived';
+
+  // Before the paywall rule: paywalled hosts redirect removed articles as well.
+  if (status >= 200 && status < 300 && landedOnHomePage(url, finalUrl)) return 'dead';
 
   // HTTP 402 (Payment Required) is the canonical paywall status code.
   // Treat it as `paywall` universally, independent of the host list.
@@ -162,6 +182,11 @@ function classify(url, status, err) {
       (status === 0 || status === 403 || status === 406 || status === 409 || status === 429)) {
     return 'ok';
   }
+
+  // Any other host that turns automated requests away: the page is most likely
+  // alive, a browser just gets through and this script does not. Counting these
+  // as dead hid the ~400 really broken links among ~2,000 false alarms.
+  if (BOT_WALL_STATUS.indexOf(status) !== -1) return 'blocked';
 
   // Everything else non-2xx or network error → dead
   return 'dead';
@@ -242,7 +267,9 @@ async function checkWithRetries(url) {
       }
       // Non-2xx/3xx — retry unless last attempt
     } catch (e) {
-      lastErr = e.name === 'AbortError' ? 'timeout' : (e.message || String(e));
+      // Node wraps the reason (ENOTFOUND, CERT_HAS_EXPIRED …) in e.cause.
+      lastErr = e.name === 'AbortError' ? 'timeout'
+        : ((e.cause && (e.cause.code || e.cause.message)) || e.message || String(e));
       lastStatus = 0;
     }
 
@@ -275,6 +302,11 @@ async function runPool(items, worker, concurrency) {
 
 /* --------------------------- apply to data ----------------------------- */
 
+// "blocked" says nothing about the page, so it never overwrites what is known.
+function isVerdict(health) {
+  return Boolean(health) && health !== 'blocked';
+}
+
 function applyHealthToFiles(dir, healthByUrl) {
   var items = readJsonDir(dir);
   var changed = 0;
@@ -283,7 +315,7 @@ function applyHealthToFiles(dir, healthByUrl) {
     var dirty = false;
 
     (data['asm:sources'] || []).forEach(function (s) {
-      if (s && s.url && healthByUrl[s.url]) {
+      if (s && s.url && isVerdict(healthByUrl[s.url])) {
         var h = healthByUrl[s.url];
         if (s['asm:linkHealth'] !== h) {
           s['asm:linkHealth'] = h;
@@ -298,7 +330,7 @@ function applyHealthToFiles(dir, healthByUrl) {
       // Timeline sources are often plain strings; upgrade to objects to
       // attach health. Skip string-only timelines to avoid schema churn.
       t.sources.forEach(function (src) {
-        if (src && typeof src === 'object' && src.url && healthByUrl[src.url]) {
+        if (src && typeof src === 'object' && src.url && isVerdict(healthByUrl[src.url])) {
           var h = healthByUrl[src.url];
           if (src['asm:linkHealth'] !== h) {
             src['asm:linkHealth'] = h;
@@ -351,8 +383,11 @@ async function main() {
   urls.forEach(function (entry) {
     var cached = cache[entry.url];
     if (!force && isFresh(cached)) {
-      entry.health = cached.health;
+      // Classify again: cached entries may predate a change of the rules above.
+      entry.health = classify(entry.url, cached.status, cached.error, cached.finalUrl);
       entry.status = cached.status;
+      entry.error = cached.error;
+      entry.finalUrl = cached.finalUrl;
       entry.fromCache = true;
       cacheHits.push(entry);
     } else {
@@ -371,7 +406,7 @@ async function main() {
     entry.finalUrl = res.finalUrl;
     entry.error = res.error;
     entry.attempts = res.attempts;
-    entry.health = classify(entry.url, res.status, res.error);
+    entry.health = classify(entry.url, res.status, res.error, res.finalUrl);
     entry.fromCache = false;
     // Update cache
     cache[entry.url] = {
@@ -390,7 +425,7 @@ async function main() {
 
   // Summary
   var everything = cacheHits.concat(results);
-  var counts = { ok: 0, paywall: 0, archived: 0, dead: 0 };
+  var counts = { ok: 0, paywall: 0, archived: 0, blocked: 0, dead: 0 };
   everything.forEach(function (e) { counts[e.health] = (counts[e.health] || 0) + 1; });
 
   console.log('=== RESULTS ===');
@@ -398,6 +433,7 @@ async function main() {
   console.log('OK:       ' + counts.ok);
   console.log('Paywall:  ' + counts.paywall);
   console.log('Archived: ' + counts.archived);
+  console.log('Blocked:  ' + counts.blocked + ' (refuse automated requests, most likely alive)');
   console.log('Dead:     ' + counts.dead);
 
   var dead = everything.filter(function (e) { return e.health === 'dead'; });
@@ -407,6 +443,7 @@ async function main() {
     dead.forEach(function (r) {
       console.log('[' + (r.status || 'ERR') + '] ' + r.url);
       if (r.error) console.log('  error: ' + r.error);
+      else if (r.status >= 200 && r.status < 300) console.log('  redirects to home page: ' + r.finalUrl);
       r.origins.forEach(function (o) { console.log('  in ' + o); });
     });
   }
@@ -420,7 +457,7 @@ async function main() {
     cacheHits: cacheHits.length,
     checked: results.length,
     dead: dead.map(function (r) {
-      return { url: r.url, status: r.status, error: r.error, origins: r.origins };
+      return { url: r.url, status: r.status, error: r.error, finalUrl: r.finalUrl, origins: r.origins };
     }),
   }, null, 2), 'utf8');
   console.log('\nReport: ' + path.relative(ROOT, REPORT_PATH));
