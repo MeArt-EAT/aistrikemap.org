@@ -50,3 +50,15 @@ Kandidaten (Sichtung) bzw. ≤ 16 Files (Timeline-Bau).
 
 `wave-template.js` (Fix + Verify), `reverify-template.js` + `gen-reverify.js`,
 `postwave.js`, `summarize.js`.
+
+## E) Einzelne Fälle berichtigen (Übergabe #17)
+
+1. `node read-sources.js` — liest viele Quellseiten gleichzeitig und zeigt nur die
+   Stellen um die gesuchten Begriffe (Eingabe über stdin, Format im Dateikopf).
+   Braucht keine Websuche, speichert nichts. Seiten, die automatisches Lesen
+   ablehnen, bleiben unberührt.
+2. `node edit-incidents.js <patch.js> --check`, dann ohne `--check` — ändert nur die
+   betroffenen Textstellen. Zeilenenden, Einrückung und Reihenfolge der Falldatei
+   bleiben erhalten, `lastUpdated` und Validator laufen automatisch mit.
+   **Falldateien nie über `JSON.parse` + `JSON.stringify` neu schreiben.**
+3. Danach `node scripts/sync-index.js` und `node scripts/bundle-incidents.js`.
