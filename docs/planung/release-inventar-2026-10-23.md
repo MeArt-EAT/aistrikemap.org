@@ -143,7 +143,7 @@ Details: `docs/planung/übergabe-2026-11-20-tl-abschluss-parallelsessions.md`. O
 | S4 | ✔ Juni bis November 2026: 23 neue Fälle. **Offen:** Dezember 2026. |
 | S5 | ✔ Tote Quellen in 47 Fällen ersetzt oder entfernt. Die Linkprüfung trennt gesperrte von toten Adressen und erkennt Umleitungen auf Startseiten. |
 | S6 | ✔ Zweite Quelle für 65 Fälle. Mit einer Quelle bleiben zwei: Charité-Umfrage und Sprachmodell der Einheit 8200. |
-| S16 | ✔ Ursache gefunden (Modell abgeschaltet, Fehler wurden verschluckt) und behoben. **Offen:** nur ohne Netz getestet, der erste echte Lauf folgt am Sonntag, 27.12.2026. |
+| S16 | ✔ Ursache gefunden (Modell abgeschaltet, Fehler wurden verschluckt) und behoben. **Offen:** nur ohne Netz getestet und seit 23.12.2026 auf Wunsch des Eigners angehalten. |
 | S18 | ✔ STATUS.md, README und dieses Inventar aktuell. |
 
 **Neu entdeckt und behoben:** Das Menü ließ sich auf Handys nicht bedienen. Das Vorschaubild zeigte erfundene Punkte und den Stand 195 Fälle. 199 Altfälle trugen den Typ „Politischer Druck“ im alten, weiten Sinn. In 65 Fällen fehlten noch Umlaute.

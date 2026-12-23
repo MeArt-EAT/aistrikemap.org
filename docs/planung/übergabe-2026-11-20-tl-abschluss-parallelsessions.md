@@ -83,7 +83,7 @@ Stand 23.12.2026, nach dem letzten Bündeln:
 
 ## 5. Nächste Schritte
 
-1. **Website offline lassen, bis der Eigner sie freigibt.** Zum Einschalten genügt ein Push auf `main`; Quelle und Domain sind bei GitHub weiter eingetragen. Linkprüfung (montags, Issue #230) und Recherchelauf (sonntags, der erste echte am 27.12.2026, verbraucht API-Guthaben) laufen auf GitHub weiter.
+1. **Website offline lassen, bis der Eigner sie freigibt.** Zum Einschalten genügt ein Push auf `main`; Quelle und Domain sind bei GitHub weiter eingetragen. Die Linkprüfung läuft montags weiter (Issue #230). Der Recherchelauf ist seit dem 23.12.2026 auf Wunsch des Eigners angehalten (GitHub → Actions → Research-Runner; einschalten mit „Enable workflow“).
 2. **Entscheidungen des Eigners:** 13 Punkte mit Empfehlung in `docs/planung/entscheidungen-offen-2026-12-23.md`. Zuerst Impressum und Postfach.
 3. **Dezember 2026** ist noch nicht erfasst (nächste Aufholwelle). Möglicher eigener Fall: Klage von vier US-Bundesstaaten gegen neun KI-Firmen vom 16.12.2026 (Rhode Island v. OpenAI Foundation, 1:26-cv-00944).
 4. **Ältere Texte auf generisches Maskulinum umstellen:** 1.069 Falldateien, 161 davon im Titel. Nicht automatisch ersetzen, die Fälle und Artikel passen sonst nicht.

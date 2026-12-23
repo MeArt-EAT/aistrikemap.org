@@ -34,6 +34,6 @@ Alles hier wartet auf eine Entscheidung oder Angabe, die niemand sonst treffen k
 
 ## Betrieb
 
-11. **Wöchentlicher Recherchelauf.** Er lief seit Juli jeden Sonntag „grün“, fand aber nichts. Er ist repariert, jedoch nur ohne Netz getestet. Am Sonntag, 27.12.2026, um 03:00 UTC startet er wieder und verbraucht API-Guthaben, grob geschätzt 5 bis 9 Dollar je Woche (nicht gemessen). **Empfehlung:** den ersten Lauf ansehen, dann über den Umfang entscheiden. Wer das nicht will, schaltet den Zeitplan in `.github/workflows/research-runner.yml` ab.
+11. **Wöchentlicher Recherchelauf.** Er lief seit Juli jeden Sonntag „grün“, fand aber nichts. Er ist repariert, jedoch nur ohne Netz getestet, und seit dem 23.12.2026 auf Wunsch des Projekteigners angehalten. Eingeschaltet wird er bei GitHub unter „Actions“ mit „Enable workflow“; dann verbraucht er API-Guthaben, grob geschätzt 5 bis 9 Dollar je Woche (nicht gemessen). **Empfehlung:** erst einschalten, wenn die Website wieder online ist, den ersten Lauf ansehen und dann über den Umfang entscheiden.
 12. **Spenden-Links.** Open Collective und GitHub Sponsors sind ausgeblendet, weil es die Konten nicht gibt. **Empfehlung:** so lassen, bis Konten bestehen.
 13. **Seite „Berufe“.** Sie enthält erst einen Datenpunkt und trägt jetzt den Hinweis „Im Aufbau“. **Empfehlung:** so lassen; ausblenden geht mit einer Zeile je Seite.
