@@ -561,7 +561,8 @@ const SUFFIX_RE = new RegExp('(' + SUFFIX_KEYS.join('|') + ')\\b', 'gi');
 // (z.B. in "Raeuber" -> nach dem Fix "Raeuber"->"Raeuber"... -> "uber" in "Raeuber"
 // haette \b davor). Daher Unicode-Boundary via Lookbehind, die Umlaute als
 // Wortzeichen behandelt -> "Raeuber"/"Saeuberung" werden NICHT angefasst.
-const UBER_PREPOSITION_RE = /(?<![A-Za-zÄÖÜäöüß0-9_])[Uu]ber(?=\s+(?:\d|tausend|hundert|million|milliard))/g;
+// "Uber 2015" is the company followed by a year, not a transliterated "Über".
+const UBER_PREPOSITION_RE = /(?<![A-Za-zÄÖÜäöüß0-9_])(?:uber|Uber(?!\s+(?:19|20)\d\d(?!\d)))(?=\s+(?:\d|tausend|hundert|million|milliard))/g;
 // Zweites Muster: lowercase "uber" als Präposition vor regulärem Substantiv —
 // "Transparenz uber Algorithmen", "Berichte uber die Lage". "Uber" mit Großbuchstabe
 // wird hier NICHT gefasst, weil das die Firma sein könnte.

@@ -282,7 +282,8 @@ const COMPOUND_TRANSLITERATION_RE = new RegExp(
 // follow-up to keep false positives off the company name.
 // Unicode-Boundary statt ASCII-\b: sonst greift "uber" auch nach einem Umlaut
 // (z.B. in "Räuber", "Saeuberung"->"Säuberung") und erzeugt Falsch-Positive.
-const UBER_PREPOSITION_RE = /(?<![A-Za-zÄÖÜäöüß0-9_])[Uu]ber\s+(?:\d|tausend|hundert|million|milliard)/g;
+// "Uber 2015" is the company followed by a year, not a transliterated "Über".
+const UBER_PREPOSITION_RE = /(?<![A-Za-zÄÖÜäöüß0-9_])(?:uber|Uber(?!\s+(?:19|20)\d\d(?!\d)))\s+(?:\d|tausend|hundert|million|milliard)/g;
 const UBER_PREPOSITION_LC_RE = /(?<![A-Za-zÄÖÜäöüß0-9_])uber\s+(?:die|der|das|den|dem|des|ein|eine|einen|einem|einer|eines|seine|seinen|seiner|ihren|ihrer|ihre|[a-zäöüßA-ZÄÖÜ])/g;
 // Generelles "[Uu]ber + Lowercase" → "[Üü]ber" + Rest. Spiegelt UBER_COMPOUND_RE
 // im Fixer-Script, damit das Audit dieselbe Klasse erkennt.
